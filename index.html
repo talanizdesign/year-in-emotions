@@ -586,7 +586,9 @@ addEventListener('resize', () => { layoutPlants(); if (state === 'feel' || state
 
 /* ---------- the card ---------- */
 const items = () => planted.map(p => [p.emotion, p.app]);
-async function drawMini(){ await Card.draw($('mini'), items()); }
+// the mini canvas is full size, so the finished card is kept ready as a file; iPhone needs it ready the moment the button is tapped
+let cardBlob = null;
+async function drawMini(){ cardBlob = null; await Card.draw($('mini'), items()); cardBlob = await new Promise(r => $('mini').toBlob(r, 'image/png')); }
 async function openCard(){ modalOpen = true; $('modal').inert = false; $('modal').classList.add('open'); await Card.draw($('card'), items()); $('mdl').focus(); }
 function closeCard(){ modalOpen = false; $('modal').classList.remove('open'); $('modal').inert = true; }
 $('thumb').onclick = openCard;
@@ -602,11 +604,20 @@ function closeEmo(){ emoOpen = false; $('emo').classList.remove('open'); $('emo'
 $('seeEmo').onclick = openEmo; $('eclose').onclick = closeEmo;
 $('emo').onclick = e => { if (e.target === $('emo')) closeEmo(); };
 const FILE = 'my-year-in-emotions-2026.png';
-async function blob(){ const c = $('card'); await Card.draw(c, items()); return new Promise(r => c.toBlob(r, 'image/png')); }
+async function blob(){ if (cardBlob) return cardBlob; const c = $('card'); await Card.draw(c, items()); return new Promise(r => c.toBlob(r, 'image/png')); }
+// iPhone and iPad: Safari puts downloads in Files, but the share sheet has "Save Image", which goes to Photos
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const CAN_FILES = !!(navigator.canShare && navigator.canShare({files: [new File([''], FILE, {type: 'image/png'})]}));
+async function save(){
+  if (!(IOS && CAN_FILES)) return download();
+  try { await navigator.share({files: [new File([await blob()], FILE, {type: 'image/png'})]}); }
+  catch (e) { if (e.name !== 'AbortError') download(); }
+}
 async function download(){ const url = URL.createObjectURL(await blob()); const l = Object.assign(document.createElement('a'), {href: url, download: FILE}); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); }
 async function share(){ const f = new File([await blob()], FILE, {type: 'image/png'}); try { await navigator.share({files: [f], title: 'My year in emotions', text: 'My 2026 in emotions. Find yours: https://talanizdesign.github.io/year-in-emotions/'}); } catch (e) {} }
-$('dl').onclick = $('mdl').onclick = download;
-if (navigator.canShare && navigator.canShare({files: [new File([''], FILE, {type: 'image/png'})]})){ $('sh').hidden = $('msh').hidden = false; $('sh').onclick = $('msh').onclick = share; }
+$('dl').onclick = $('mdl').onclick = save;
+if (IOS && CAN_FILES){ $('dl').textContent = 'Save image'; $('mdl').textContent = 'Save to Photos'; }
+if (CAN_FILES){ $('sh').hidden = $('msh').hidden = false; $('sh').onclick = $('msh').onclick = share; }
 
 /* test hook: #test=Spotify:Joy,Duolingo:Pride,...  (and #feel=App to stop on the words) */
 (() => { const h = new URLSearchParams(location.hash.slice(1));
