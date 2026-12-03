@@ -74,17 +74,11 @@ const Card = (() => {
       ctx.fillStyle = A.n700; ctx.font = '400 24px B'; ctx.fillText(fit(app, max), tx, cy + 68);
     });
 
-    // footer
-    ctx.fillStyle = A.p100; ctx.fillRect(M, 1206, CW - M * 2, 2);
-    ctx.fillStyle = A.p900; ctx.font = '700 26px B'; ctx.fillText('The Emotion Brief', M, 1262);
-    ctx.fillStyle = A.n700; ctx.font = '400 22px B'; ctx.fillText('theemotionbrief.substack.com', M, 1294);
-    ctx.font = '600 26px B'; const label = 'Find your 2026 emotions', tw = ctx.measureText(label).width;
-    const pw = 30 + tw + 14 + 44 + 14, ph = 72, px = CW - M - pw, py = 1270 - ph / 2;
-    ctx.fillStyle = A.p900; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, ph / 2); ctx.fill();
-    ctx.fillStyle = A.white; ctx.fillText(label, px + 30, 1279);
-    const ax = px + pw - 36; ctx.fillStyle = A.p300; ctx.beginPath(); ctx.arc(ax, 1270, 22, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = A.p900; ctx.lineWidth = 3; ctx.lineCap = ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(ax - 8, 1270); ctx.lineTo(ax + 8, 1270); ctx.moveTo(ax + 2, 1264); ctx.lineTo(ax + 8, 1270); ctx.lineTo(ax + 2, 1276); ctx.stroke();
+    // footer: the publication credit (the game itself is linked from a tab on the Substack)
+    const fy = 1236;
+    ctx.fillStyle = A.p100; ctx.fillRect(M, 1172, CW - M * 2, 2);
+    ctx.fillStyle = A.p900; ctx.font = '700 30px B'; ctx.fillText('The Emotion Brief', M, fy - 4);
+    ctx.fillStyle = A.n700; ctx.font = '400 24px B'; ctx.fillText('theemotionbrief.substack.com', M, fy + 32);
   }
   return {draw};
 })();
