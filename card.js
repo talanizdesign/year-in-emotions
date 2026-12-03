@@ -48,7 +48,15 @@ const Card = (() => {
 
     // the meadow, with each emotion growing in it
     const ground = 900, artTop = 430;
-    meadow(ctx, ground, artTop);
+    // the background meadow sits behind frosted glass, so the emotions stay the sharp, clear thing in front
+    { const off = document.createElement('canvas'); off.width = CW; off.height = CH; meadow(off.getContext('2d'), ground, artTop);
+      ctx.save();
+      if ('filter' in ctx){ ctx.filter = 'blur(3px)'; ctx.drawImage(off, 0, 0); }
+      else { const sm = document.createElement('canvas'); sm.width = CW / 3; sm.height = CH / 3; sm.getContext('2d').drawImage(off, 0, 0, sm.width, sm.height); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(sm, 0, 0, CW, CH); }
+      ctx.restore();
+      const veil = ctx.createLinearGradient(0, artTop - 40, 0, ground);
+      veil.addColorStop(0, 'rgba(255,255,255,0)'); veil.addColorStop(.35, 'rgba(255,255,255,.28)'); veil.addColorStop(1, 'rgba(255,255,255,.28)');
+      ctx.fillStyle = veil; ctx.fillRect(0, artTop - 40, CW, ground - artTop + 40); }
     const xs = n === 1 ? [CW * .62] : items.map((_, i) => 150 + i * (CW - 300) / (n - 1));
     const r = 74;
     items.forEach(([e], i) => {
