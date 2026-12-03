@@ -44,6 +44,7 @@ body.on .prog{opacity:1}
 .bars{display:flex;gap:6px}
 .bars i{width:24px;height:3px;border-radius:2px;background:var(--p300);opacity:.7;transition:background .4s}
 .bars i.on{background:var(--p900);opacity:1}
+.bars i.opt{background:none;border:1.5px dashed var(--p300);height:4px}
 
 /* intro */
 .intro{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px 18vh;text-align:center;gap:36px;transition:opacity .4s,transform .5s var(--ease)}
@@ -210,7 +211,7 @@ body.on .cloud{opacity:1;transform:none}
 
 <header class="hud">
   <a href="https://theemotionbrief.substack.com">The Emotion Brief</a>
-  <div class="prog" id="prog"><span id="progT">0 of 3</span><div class="bars" id="bars"></div></div>
+  <div class="prog" id="prog"><span id="progT">0 of 4</span><div class="bars" id="bars"></div></div>
 </header>
 
 <section class="intro" id="intro">
@@ -351,9 +352,9 @@ let state = 'intro', app = '', hot = null, modalOpen = false;
 const mix = (h1, h2, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h1.substr(i, 2), 16) * (1 - t) + parseInt(h2.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
 function sky(){ const t = planted.length / MAX; document.body.style.setProperty('--skyTop', mix(A.white, A.p100, .6 + t * .4)); document.body.style.setProperty('--skyBottom', mix(A.white, A.s100, t * .8)); }
 function progress(){
-  const n = planted.length, of = n < READY ? READY : MAX;
-  $('progT').textContent = n < READY ? `${n} of ${READY}` : `${n} of ${MAX}`;
-  $('bars').innerHTML = Array.from({length: of}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+  const n = planted.length;                                     // always out of 4; the steps after 3 are optional, so they look lighter
+  $('progT').textContent = `${n} of ${MAX}`;
+  $('bars').innerHTML = Array.from({length: MAX}, (_, i) => `<i class="${i < n ? 'on' : i >= READY ? 'opt' : ''}"></i>`).join('');
 }
 sky(); progress();
 
@@ -384,7 +385,7 @@ function toAsk(keep){
   state = 'ask'; hideMean(); hot = null;
   $('feel').hidden = true; $('full').hidden = true; $('edit').hidden = true; $('ask').hidden = false;
   if (!keep){ $('app').value = ''; $('enter').disabled = true; }
-  $('askL').textContent = planted.length ? 'Which other app shaped your 2026?' : 'Which app shaped your 2026?';
+  $('askL').textContent = planted.length >= READY ? 'Add one more app, if you like' : planted.length ? 'Which other app shaped your 2026?' : 'Which app shaped your 2026?';
   $('app').placeholder = planted.length ? 'Next app' : 'Type an app';
   if (keep) clearWords(false);
   if (planted.length >= MAX){ $('ask').hidden = true; $('full').hidden = false; return; }
