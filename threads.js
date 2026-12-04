@@ -59,7 +59,7 @@ const Threads = (() => {
       if (ptr){ const q = Math.exp(-((x - ptr.x) ** 2) / 12800); y += q * Math.max(-40, Math.min(40, (ptr.y - y) * .22)); }
       return y;
     };
-    L.xs.forEach((x, k) => { const g = grow[k] === undefined ? 1 : grow[k]; if (!g) return; const r = L.bh * 1.05, gr = ctx.createRadialGradient(x, 0, 0, x, 0, r);
+    if (o.glowOn !== false) L.xs.forEach((x, k) => { const g = grow[k] === undefined ? 1 : grow[k]; if (!g) return; const r = L.bh * 1.05, gr = ctx.createRadialGradient(x, 0, 0, x, 0, r);
       gr.addColorStop(0, `rgba(${o.glow},${.42 * g})`); gr.addColorStop(1, `rgba(${o.glow},0)`); ctx.fillStyle = gr; ctx.fillRect(x - r, -r, r * 2, r * 2); });
     ctx.lineWidth = L.lw || 1.6;
     for (let i = 0; i < N; i++){
@@ -69,7 +69,7 @@ const Threads = (() => {
       gr.addColorStop(0, `rgba(${o.line},0)`); gr.addColorStop(1, `rgba(${o.line},${o.a})`); ctx.strokeStyle = gr; ctx.stroke();
     }
     // each app is a glass block the lines pass through
-    L.xs.forEach((x, k) => {
+    if (o.blocks !== false) L.xs.forEach((x, k) => {
       const g = grow[k] === undefined ? 1 : grow[k]; if (g <= .01) return;
       const h = L.bh * (.4 + .6 * g), bx = x - L.bw / 2, by = -h / 2;
       ctx.save(); ctx.globalAlpha = Math.min(1, g * 1.4); ctx.beginPath(); ctx.roundRect(bx, by, L.bw, h, L.r || 16); ctx.clip();
@@ -102,7 +102,7 @@ const Threads = (() => {
     drawCard(canvas.getContext('2d'), items, theme, t);
   }
   // draws one frame of the card; the moving card calls this every frame with a new t (fonts must be loaded)
-  function drawCard(ctx, items, theme = 'sky', t = 3.3){
+  function drawCard(ctx, items, theme = 'sky', t = 3.3, look = {}){
     const T = THEME[theme] || THEME.sky, n = items.length;
     const fit = (s, max) => { if (ctx.measureText(s).width <= max) return s; while (s.length > 1 && ctx.measureText(s + '…').width > max) s = s.slice(0, -1); return s.trimEnd() + '…'; };
     const g = ctx.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, T.top); g.addColorStop(.62, T.mid); g.addColorStop(1, T.bot);
@@ -112,7 +112,7 @@ const Threads = (() => {
     // the flow, with one column per app, centred on the card
     const colW = (CW - M * 2) / Math.max(1, n), xs = items.map((_, k) => M + (k + .5) * colW);
     ctx.save(); ctx.translate(0, 610);
-    flow(ctx, {start: 0, end: CW + 20, band: 190, bw: 46, bh: 250, xs, n: 32, lw: 1.7}, items.map(i => i[0]), {t, line: T.line, a: T.a, glass: T.glass, glow: T.glow});
+    flow(ctx, {start: 0, end: CW + 20, band: 190, bw: 46, bh: 250, xs, n: 32, lw: 1.7}, items.map(i => i[0]), {t, line: T.line, a: T.a, glass: T.glass, glow: T.glow, blocks: false, ...look});   // the card shows the line without the glass blocks, only their soft glow
     ctx.restore();
     // under each block: a small drawing of its emotion, the emotion's name, and the app below it
     items.forEach(([emo, app], k) => { const x = xs[k];

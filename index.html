@@ -163,7 +163,7 @@ body.on .cloud{opacity:1;transform:none}
 @media (max-width:560px){.egrid{grid-template-columns:repeat(2,1fr);gap:22px 14px}.emo canvas{width:120px;height:72px}.ebox{border-radius:26px;padding-top:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
-<script src="threads.js?v=4"></script>
+<script src="threads.js?v=5"></script>
 <script src="gif.js?v=1"></script>
 </head>
 <body>
@@ -298,7 +298,7 @@ function frame(now){
   const day = document.body.classList.contains('dawn') || document.body.classList.contains('on');
   if (day && k > 0) k = reduce ? 0 : Math.max(0, k - .025);
   const N = Threads.THEME.night, S = Threads.THEME.sky, q = 1 - k;
-  const o = {t, line: lerpC(N.line, S.line, q), a: N.a + (S.a - N.a) * q, glass: `rgb(${lerpC(hex(N.glass), hex(S.glass), q)})`, glow: lerpC(N.glow, S.glow, q), amb: 3,
+  const o = {t, line: lerpC(N.line, S.line, q), a: N.a + (S.a - N.a) * q, glass: `rgb(${lerpC(hex(N.glass), hex(S.glass), q)})`, glow: lerpC(N.glow, S.glow, q), amb: 3, blocks: false,
     grow: planted.map(p => p.g), shape: planted.map(p => p.s)};
   planted.forEach(p => { p.g += ((reduce ? 1 : 1.0001) - p.g) * (reduce ? 1 : .07); if (p.g > .6) p.s += (1 - p.s) * (reduce ? 1 : .045); if (p.g > .999) p.g = 1; if (p.s > .999) p.s = 1; });
   const target = L.cy + (SH * .86 - L.cy) * k + tug * .4; cyNow = cyNow === null || reduce ? target : cyNow + (target - cyNow) * .08; const cy = cyNow;
@@ -309,9 +309,9 @@ function frame(now){
   sctx.save(); sctx.translate(0, cy);
   const xs = planted.map((_, i) => slotX(L, i));
   Threads.flow(sctx, {...L, xs}, planted.map(p => p.emotion), o);
-  // while choosing, a dashed outline shows where the new app will stand
+  // while choosing, a dashed line shows where the new app will stand
   if ((state === 'feel') && planted.length < MAX){ const x = slotX(L, planted.length), h = L.bh;
-    sctx.setLineDash([4, 6]); sctx.lineWidth = 1.5; sctx.strokeStyle = `rgba(${S.line},.7)`; sctx.beginPath(); sctx.roundRect(x - L.bw / 2, -h / 2, L.bw, h, L.r); sctx.stroke(); sctx.setLineDash([]); }
+    sctx.setLineDash([4, 6]); sctx.lineWidth = 1.5; sctx.strokeStyle = `rgba(${S.line},.7)`; sctx.beginPath(); sctx.moveTo(x, -h / 2); sctx.lineTo(x, h / 2); sctx.stroke(); sctx.setLineDash([]); }
   sctx.restore();
   if (k > 0) thread(now, cy, L.band, o.line);
 }
