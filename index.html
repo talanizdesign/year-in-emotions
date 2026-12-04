@@ -164,6 +164,7 @@ body.on .cloud{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 <script src="threads.js?v=4"></script>
+<script src="gif.js?v=1"></script>
 </head>
 <body>
 <div class="night" aria-hidden="true"></div>
@@ -232,7 +233,7 @@ body.on .cloud{opacity:1;transform:none}
       </div>
       <div class="seg" id="kinds" role="radiogroup" aria-label="Card type" hidden>
         <button type="button" role="radio" aria-checked="true" data-kind="image">Image</button>
-        <button type="button" role="radio" aria-checked="false" data-kind="moving">Moving</button>
+        <button type="button" role="radio" aria-checked="false" data-kind="moving">GIF</button>
       </div>
     </div>
     <div class="mbtns">
@@ -532,41 +533,43 @@ async function blob(){ if (cardBlob) return cardBlob; const c = $('card'); await
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const CAN_FILES = !!(navigator.canShare && navigator.canShare({files: [new File([''], FILE + '.png', {type: 'image/png'})]}));
 
-/* ---------- the moving card: a short video of the card, recorded in the browser ---------- */
-// MP4 first (Instagram, LinkedIn, WhatsApp, iPhone Photos), WebM only where the browser cannot make MP4
-const VTYPE = (window.MediaRecorder && HTMLCanvasElement.prototype.captureStream) ? ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) : null;
-const VMIME = VTYPE ? VTYPE.split(';')[0] : '', VEXT = VMIME === 'video/mp4' ? '.mp4' : '.webm', SECONDS = 6;
-let kind = 'image', anim = 0, vid = {key: '', blob: null}, recId = 0;
-if (VTYPE) $('kinds').hidden = false;
+/* ---------- the moving card: a looping GIF of the card, made in the browser ---------- */
+// 540 x 675 at about 14 frames a second; the last second fades into the first, so the loop has no jump
+const GW = 540, GH = 675, GFRAMES = 70, GDELAY = 7, GSPAN = GFRAMES * GDELAY / 100, GFADE = 1.2;
+let kind = 'image', anim = 0, gif = {key: '', blob: null, p: 0}, gifId = 0;
+$('kinds').hidden = false;
 document.querySelectorAll('.seg [data-kind]').forEach(b => b.onclick = async () => {
   kind = b.dataset.kind;
   document.querySelectorAll('.seg [data-kind]').forEach(x => x.setAttribute('aria-checked', x === b ? 'true' : 'false'));
-  if (kind === 'moving') moving(); else { cancelAnimationFrame(anim); anim = 0; recId++; await Threads.card($('card'), items(), theme); }
+  if (kind === 'moving') moving(); else { cancelAnimationFrame(anim); anim = 0; await Threads.card($('card'), items(), theme); }
   labels();
 });
-// plays the card in the preview, and records it in the background so the save button is ready in a few seconds
+// plays the card in the preview, and makes the GIF in the background so the save button is ready in a few seconds
 function moving(){
   cancelAnimationFrame(anim);
   const ctx = $('card').getContext('2d'), t0 = performance.now();
   const step = now => { Threads.drawCard(ctx, items(), theme, 3.3 + (now - t0) / 1000); anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
   const key = theme + '|' + JSON.stringify(items());
-  if (vid.key === key && vid.blob) return labels();
-  vid = {key, blob: null}; const id = ++recId; labels();
-  const rec = new MediaRecorder($('card').captureStream(30), {mimeType: VTYPE, videoBitsPerSecond: 8e6}), parts = [];
-  rec.ondataavailable = e => e.data.size && parts.push(e.data);
-  rec.onstop = () => { rec.stream.getTracks().forEach(t => t.stop()); if (id !== recId) return; vid.blob = new Blob(parts, {type: VMIME}); labels(); };
-  rec.start(); setTimeout(() => rec.state !== 'inactive' && rec.stop(), SECONDS * 1000);
-  const tick = () => { if (id !== recId || vid.blob) return; labels(); setTimeout(tick, 1000); }; tick();
+  if (gif.key === key && (gif.blob || gif.p)) return labels();
+  const id = ++gifId, its = items(), th = theme; gif = {key, blob: null, p: .01}; labels();
+  const big = Object.assign(document.createElement('canvas'), {width: 1080, height: 1350}), bctx = big.getContext('2d');
+  const at = t => { Threads.drawCard(bctx, its, th, 3.3 + t); return big; };
+  Gif.makeGif((c, i) => {
+    const t = i * GDELAY / 100;
+    c.globalAlpha = 1; c.drawImage(at(t < GFADE ? t + GSPAN : t), 0, 0, GW, GH);
+    if (t < GFADE){ c.globalAlpha = t / GFADE; c.drawImage(at(t), 0, 0, GW, GH); c.globalAlpha = 1; }
+  }, {w: GW, h: GH, frames: GFRAMES, delay: GDELAY, samples: [0, 23, 46], onProgress: p => { if (id === gifId){ gif.p = p; labels(); } }})
+    .then(b => { if (id === gifId){ gif.blob = b; labels(); } });
 }
 function labels(){
   const m = $('mdl');
-  if (kind === 'moving' && !vid.blob){ m.disabled = true; m.textContent = 'Making your video…'; $('msh').disabled = true; return; }
+  if (kind === 'moving' && !gif.blob){ m.disabled = $('msh').disabled = true; m.textContent = `Making your GIF… ${Math.round(gif.p * 100)}%`; return; }
   m.disabled = $('msh').disabled = false;
-  if (kind === 'moving') m.textContent = IOS && CAN_FILES ? 'Save video to Photos' : 'Download my video';
+  if (kind === 'moving') m.textContent = IOS && CAN_FILES ? 'Save GIF to Photos' : 'Download my GIF';
   else m.textContent = IOS && CAN_FILES ? 'Save to Photos' : 'Download my card';
 }
-async function file(k){ return k === 'moving' && vid.blob ? new File([vid.blob], FILE + VEXT, {type: VMIME}) : new File([await blob()], FILE + '.png', {type: 'image/png'}); }
+async function file(k){ return k === 'moving' && gif.blob ? new File([gif.blob], FILE + '.gif', {type: 'image/gif'}) : new File([await blob()], FILE + '.png', {type: 'image/png'}); }
 
 async function save(k){
   const f = await file(k);
