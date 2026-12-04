@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your emotions in 2026 · The Emotion Brief</title>
-<meta name="description" content="Your best apps of the year, and how they made you feel. Plant an emotion for each app and get your card.">
+<meta name="description" content="Your best apps of the year, and how they made you feel. See how each app bent your year and get your card.">
 <meta property="og:title" content="Your emotions in 2026">
 <meta property="og:description" content="Your best apps of the year, and how they made you feel.">
 <meta property="og:image" content="https://talanizdesign.github.io/year-in-emotions/og.png">
@@ -14,82 +14,57 @@
 @font-face{font-family:B;src:url(fonts/BricolageGrotesque_400Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:B;src:url(fonts/BricolageGrotesque_600SemiBold.ttf);font-weight:600;font-display:swap}
 @font-face{font-family:B;src:url(fonts/BricolageGrotesque_700Bold.ttf);font-weight:700;font-display:swap}
-:root{--t300:#C7D9C7;--t500:#7CB87C;--s300:#FFE4D6;--s500:#FF9E7D;--p100:#EDF5FF;--p300:#B2D4FF;--p500:#65A0FE;--p700:#4073CC;--p900:#1F4080;--n700:#615952;--white:#FFFFFF;--ease:cubic-bezier(.2,.9,.3,1)}
+:root{--s500:#FF9E7D;--p100:#EDF5FF;--p300:#B2D4FF;--p500:#65A0FE;--p700:#4073CC;--p900:#1F4080;--n700:#615952;--white:#FFFFFF;--ease:cubic-bezier(.2,.9,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{font-family:B,system-ui,sans-serif;color:var(--p900);background:linear-gradient(var(--skyTop,#EDF5FF),var(--skyBottom,#FFFFFF)) fixed;-webkit-font-smoothing:antialiased;line-height:1.4}
-:focus-visible{outline:3px solid var(--p500);outline-offset:3px;border-radius:10px}
+body{font-family:B,system-ui,sans-serif;color:var(--p900);background:linear-gradient(#8DB4F0,#D6E5FB 62%,#EEF4FE) fixed;-webkit-font-smoothing:antialiased;line-height:1.4}
+:focus-visible{outline:3px solid var(--p700);outline-offset:3px;border-radius:10px}
 button{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.glass{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 12px 40px rgba(31,64,128,.08),inset 0 1px 0 rgba(255,255,255,.95)}
+.glass{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 12px 40px rgba(31,64,128,.1),inset 0 1px 0 rgba(255,255,255,.95)}
+[hidden]{display:none!important}
 
-/* background and meadow */
-.blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.blobs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4}
-.blobs i:nth-child(1){width:46vmax;height:46vmax;left:-10vmax;top:-6vmax;background:var(--t300)}
-.blobs i:nth-child(2){width:40vmax;height:40vmax;right:-8vmax;top:4vmax;background:var(--p300)}
-.blobs i:nth-child(3){width:34vmax;height:34vmax;left:34vw;top:30vmax;background:var(--s300);opacity:.55}
-.night{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 18% 0%,var(--p700),var(--p900) 72%);transition:opacity 1.3s ease}
+/* the stage: night on the hero, sky once the sun is up */
+.night{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#19336C,#2B56A6 62%,#3667BA);transition:opacity 1.3s ease}
 body.on .night,body.dawn .night{opacity:0}
-.mc{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.far-c{z-index:1;left:-16px;top:-16px;width:calc(100% + 32px);height:calc(100% + 32px);opacity:.6}
-.front-c{z-index:4;top:auto;bottom:0;height:20%}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 
 /* header */
 .hud{position:fixed;left:0;right:0;top:0;z-index:7;display:flex;justify-content:space-between;align-items:flex-start;padding:max(18px,env(safe-area-inset-top)) clamp(16px,4vw,56px) 0;pointer-events:none}
 .hud a{pointer-events:auto;font-weight:700;color:var(--p900);text-decoration:none;padding:8px 0;transition:color 1s}
 body:not(.on):not(.dawn) .hud a{color:var(--white)}
-.prog{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-top:8px;font-weight:600;font-size:.9375rem;color:var(--p700);opacity:0;transition:opacity .4s}
+.prog{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-top:8px;font-weight:600;font-size:.9375rem;color:var(--p900);opacity:0;transition:opacity .4s}
 body.on .prog{opacity:1}
 .bars{display:flex;gap:6px}
-.bars i{width:24px;height:3px;border-radius:2px;background:var(--p300);opacity:.7;transition:background .4s}
-.bars i.on{background:var(--p900);opacity:1}
-.bars i.opt{background:none;border:1.5px dashed var(--p300);height:4px}
+.bars i{width:24px;height:3px;border-radius:2px;background:rgba(31,64,128,.25);transition:background .4s}
+.bars i.on{background:var(--p900)}
+.bars i.opt{background:none;border:1.5px dashed rgba(31,64,128,.35);height:4px}
 
-/* intro */
-.intro{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px 18vh;text-align:center;gap:36px;transition:opacity .4s,transform .5s var(--ease)}
+/* intro and the thread */
+.intro{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px 26vh;text-align:center;gap:36px;transition:opacity .4s,transform .5s var(--ease)}
 .intro h1{color:var(--white);font-size:clamp(3.4rem,min(13vw,16vh),9.5rem);line-height:.88;letter-spacing:-.035em}
 .intro h1 span{display:block}
 .intro .sub{margin-top:-14px;max-width:30ch;font-size:clamp(1.125rem,2.2vw,1.5rem);line-height:1.35;font-weight:500;color:rgba(255,255,255,.86);text-wrap:balance}
 .intro.gone{opacity:0;transform:translateY(-60px);pointer-events:none}
-.go{width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.95);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 12px 40px rgba(31,64,128,.12),inset 0 1px 0 rgba(255,255,255,.95);color:var(--p900);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:nudge 1.8s ease-in-out infinite;transition:transform .2s}
-.go:hover{transform:scale(1.08)}
-.intro .go{background:var(--white);border-color:var(--white);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 40px rgba(10,24,60,.35)}
-.intro .go:focus-visible{outline-color:var(--white)}
-/* the call to action: a moon you raise into the sun, which turns the night meadow into day */
-.moon{display:flex;flex-direction:column;align-items:center;gap:18px;background:none;border:0;padding:0;color:var(--white);font:inherit;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
-.moon:focus-visible{outline:none}
-.moon:focus-visible .mt{outline:3px solid var(--white);outline-offset:4px}
-.moon .orb{position:relative;width:76px;height:76px;transition:transform 1s cubic-bezier(.3,.1,.2,1)}
-.moon .bob{position:absolute;inset:0;animation:bob 3.2s ease-in-out infinite}
-.moon .glow{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(closest-side,rgba(237,245,255,.32),rgba(237,245,255,0));animation:halo 3.2s ease-in-out infinite;transition:inset 1s,background 1s}
-.moon .mt{display:inline-flex;align-items:center;min-height:52px;font-weight:600;font-size:1.125rem;padding:0 26px;border-radius:999px;background:var(--white);color:var(--p900);box-shadow:0 10px 32px rgba(10,24,60,.35);transition:transform .2s,box-shadow .2s,opacity .3s}
-.moon .mt::after{content:'';display:inline-block;width:.5em;height:.5em;margin-left:.55em;border-top:2px solid currentColor;border-left:2px solid currentColor;transform:translateY(.05em) rotate(45deg)}
-.moon:hover .mt{transform:translateY(-2px);box-shadow:0 14px 38px rgba(10,24,60,.45)}
-.moon:hover .orb{transform:translateY(-8px)}
-.moon.drag .orb{transition:none}
+/* the call to action is plain frosted glass; a thread hangs from it down to the year */
+.pull{position:relative;display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border:0;border-radius:999px;font:inherit;font-weight:600;font-size:1.125rem;color:var(--white);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;
+  background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 10px 30px rgba(10,24,60,.22);transition:transform .2s,background-color .2s,opacity .3s}
+.pull:hover{background-color:rgba(255,255,255,.24);transform:translateY(-2px)}
+.pull:focus-visible{outline:3px solid var(--white);outline-offset:4px}
 .intro h1,.intro .sub{transition:opacity .35s}
-.intro.rising h1,.intro.rising .sub,.intro.rising .mt{opacity:0}
-.intro.rising .orb{transform:translateY(var(--rise,-40vh)) scale(1.35)}
-.intro.rising .glow{inset:-120px;background:radial-gradient(closest-side,rgba(255,214,196,.55),rgba(255,214,196,0))}
-.intro.rising .bob{animation:none}
-.moon .dm{position:absolute;inset:-42px;width:160px;height:160px;overflow:visible}
-.moon .dm circle{fill:var(--c0);opacity:var(--o0);transition:fill .5s var(--d),opacity .5s var(--d),transform .5s var(--d) cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:50% 50%}
-.moon .dm .ray{opacity:0;transform:scale(0)}
-.moon .dm{transition:filter 1s .3s,opacity 1s .3s}
-.intro.rising .dm{filter:blur(1.6px);opacity:.6}
-.intro.rising .dm circle{fill:var(--c1);opacity:var(--o1)}
-.intro.rising .dm .ray{opacity:var(--o1);transform:scale(1)}
-@keyframes nudge{0%,100%{translate:0 0}50%{translate:8px 0}}
+.intro.rising h1,.intro.rising .sub,.intro.rising .pull{opacity:0}
+@keyframes halo{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 
-/* the cloud */
+/* the question */
 .cloud{position:fixed;z-index:6;left:clamp(16px,4vw,56px);top:calc(max(18px,env(safe-area-inset-top)) + 64px);width:min(470px,calc(100vw - 32px));border-radius:36px;padding:28px 32px 30px;opacity:0;transform:translateY(-16px);transition:opacity .5s,transform .6s var(--ease)}
-.cloud::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}
 body.on .cloud{opacity:1;transform:none}
 .lbl{display:block;font-weight:600;font-size:1rem;color:var(--p700)}
 .row{display:flex;align-items:center;gap:12px;margin-top:10px;border-bottom:1.5px solid var(--p300);transition:border-color .2s}
 .row:focus-within{border-color:var(--p700)}
-#app{flex:1;min-width:0;font:inherit;font-weight:700;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.2;color:var(--p900);background:none;border:0;padding:2px 0 8px;outline:none}
+#app,#eapp{flex:1;min-width:0;font:inherit;font-weight:700;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.2;color:var(--p900);background:none;border:0;padding:2px 0 8px;outline:none}
+#eapp{font-size:clamp(1.6rem,3.2vw,2.2rem)}
 #app::placeholder{color:var(--p300)}
 .row.shake{animation:shake .4s}
 .enter{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--p900);color:var(--white);font-weight:600;font-size:.9375rem;padding:0 16px;height:40px;cursor:pointer;transition:transform .15s,opacity .2s}
@@ -102,156 +77,98 @@ body.on .cloud{opacity:1;transform:none}
 .tip{margin-top:6px;font-size:.9375rem;color:var(--n700)}
 .full{font-weight:600;color:var(--n700);margin-top:8px}
 .eacts{display:flex;gap:20px;margin-top:6px}
-#eapp{flex:1;min-width:0;font:inherit;font-weight:700;font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.2;color:var(--p900);background:none;border:0;padding:2px 0 8px;outline:none}
-/* planted emotions can be tapped to change them */
-.lab,.plant .hw{pointer-events:auto;cursor:pointer}
-.lab .edit{display:inline-block;margin-top:6px;font-weight:600;font-size:.875rem;color:var(--p700);opacity:0;transition:opacity .2s}
-.lab:hover .edit,.lab:focus-visible .edit,.plant.editing .edit{opacity:1}
-@media (hover:none){.lab .edit{opacity:.8}}
-.small .lab .edit{font-size:.8125rem;margin-top:2px}
-.plant.editing .lab .name{color:var(--p700)}
-.word.now span{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-[hidden]{display:none!important}
+.said{margin:0 0 18px;font-size:1.0625rem;line-height:1.45;color:var(--n700)}
+.said b{display:block;font-size:1.25rem;color:var(--p900)}
+.see-emo{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;font-size:.9375rem}
+.see-emo i{display:flex;gap:3px}.see-emo i b{width:6px;height:6px;border-radius:50%}
 
 /* the emotions, floating as words */
 .words{position:fixed;inset:0;z-index:5;pointer-events:none}
 .word{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:12px;border:0;background:none;cursor:pointer;padding:6px 8px;font-weight:700;font-size:clamp(1.35rem,2.3vw,2rem);line-height:1;color:var(--p900);white-space:nowrap;
   opacity:0;translate:0 30vh;transition:opacity .35s,translate .55s var(--ease),scale .18s var(--ease);transform-origin:20px 50%}
-.word span{opacity:.72;transition:opacity .25s}
-.word .seed{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);margin-top:-22px}
-.word .seed::after{content:"";position:absolute;left:4px;top:9px;width:1.2px;height:22px;background:var(--t300)}
-.word .seed::before{content:"";position:absolute;left:1px;top:28px;width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.6}
-.words.show .word{opacity:1;translate:0 0}
-.words.show .word{animation:bob var(--dur,7s) ease-in-out infinite;animation-delay:var(--del,0s)}
+.word span{opacity:.75;transition:opacity .25s}
+.word .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px rgba(255,255,255,.6)}
+.words.show .word{opacity:1;translate:0 0;animation:bob var(--dur,7s) ease-in-out infinite;animation-delay:var(--del,0s)}
 .word.hot{scale:1.45;z-index:2}
-.word.hot span{opacity:1}
+.word.hot span,.word.now span{opacity:1}
+.word.now span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .words.leave .word{opacity:0;translate:0 -20vh;transition-duration:.3s,.45s}
 .words.leave .word.picked{opacity:0;scale:1.7;translate:0 0}
-@keyframes halo{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.08);opacity:1}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .mean{position:fixed;z-index:6;max-width:min(380px,calc(100vw - 32px));padding:10px 14px;border-radius:16px;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .25s var(--ease)}
 .mean.show{opacity:1;transform:none}
 .mean p{font-size:1.0625rem;color:var(--n700)}
 .mean b{display:block;margin-top:4px;font-size:.875rem;color:var(--p700)}
+.fly{position:fixed;left:0;top:0;z-index:6;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none}
 
-/* what grows */
-.garden{position:fixed;inset:0;z-index:3;pointer-events:none}
-.plant{position:absolute;width:0;height:0;transition:left .6s var(--ease),top .6s var(--ease)}
-.plant .stem{position:absolute;left:-60px;top:0;overflow:visible}
-.plant .stem path.s{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .45s ease-out forwards}
-.plant .stem path.leaf{transform-box:fill-box;transform-origin:0 100%;animation:pop .35s .3s cubic-bezier(.34,1.56,.64,1) both}
-.plant .hw{position:absolute;left:-60px;top:-60px;width:120px;height:120px;will-change:transform}
-.plant .hw{translate:var(--dx,0px) var(--dy,0px);transform-origin:50% 62%}
-.plant .h-Joy{transform-origin:50% 50%}
-.plant .lab{translate:var(--dx,0px) 0}
-.plant .hw{rotate:var(--rot,0deg)}
-.plant .head{position:absolute;inset:0;width:120px;height:120px;overflow:visible;transform:scale(var(--s,1));transition:transform .6s var(--ease)}
-.plant .head circle{transform-box:fill-box;transform-origin:50% 50%;animation:pop .35s cubic-bezier(.34,1.7,.64,1) both;animation-delay:calc(.25s + var(--i) * 10ms)}
-.plant .head .halo{animation:none}
-.plant.small{--s:.7}
-/* each head moves in its own way, after it has grown */
-.h-Confidence{animation:sway 6s .9s ease-in-out infinite}
-.h-Inspiration{animation:spark 1.8s .9s ease-in-out infinite}
-.h-Amusement{animation:wob 1.3s .9s ease-in-out infinite}
-.h-Relief{animation:breathe 4.5s .9s ease-in-out infinite}
-.h-Vitality{animation:pulse 1s .9s ease-in-out infinite}
-.h-Hope{animation:floaty 3.2s .9s ease-in-out infinite}
-.h-Empathy{animation:lean 3s .9s ease-in-out infinite}
-.h-Joy{animation:spin 16s .9s linear infinite}
-.h-Pride{animation:sway 4s .9s ease-in-out infinite}
-.h-Relaxation{animation:rest 6s .9s ease-in-out infinite}
-.head .k-drift{animation:pop .35s cubic-bezier(.34,1.7,.64,1) both,drift 3.2s ease-out infinite;animation-delay:calc(.25s + var(--i) * 10ms),calc(1.6s + var(--i) * 120ms)}
-.head .k-rise{animation:pop .35s cubic-bezier(.34,1.7,.64,1) both,climb 2.6s ease-out infinite;animation-delay:calc(.25s + var(--i) * 10ms),calc(1.6s + var(--i) * 150ms)}
-.head .k-bounce{animation:pop .35s cubic-bezier(.34,1.7,.64,1) both,bounce .9s ease-in-out infinite;animation-delay:calc(.25s + var(--i) * 10ms),calc(1.6s + var(--i) * 90ms)}
-@keyframes spark{0%,100%{transform:scale(.94) rotate(0)}50%{transform:scale(1.07) rotate(8deg)}}
-@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-3px)}}
-@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes pulse{0%,100%{transform:scale(.95)}45%{transform:scale(1.06)}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes lean{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rest{0%,100%{transform:scale(1,1)}50%{transform:scale(1.05,.94)}}
-@keyframes drift{0%{translate:0 0;opacity:.85}80%{translate:10px -14px;opacity:0}100%{translate:0 0;opacity:0}}
-@keyframes climb{0%{translate:0 0;opacity:.8}80%{translate:0 -14px;opacity:0}100%{translate:0 0;opacity:0}}
-@keyframes bounce{0%,100%{translate:0 0}50%{translate:0 -6px}}
-.lab{position:absolute;left:72px;top:-62px;width:max-content;max-width:min(420px,calc(100vw - var(--x,0px) - 100px));animation:rise .4s .35s var(--ease) both;transition:left .6s var(--ease),top .6s var(--ease)}
-.lab::before{content:"";position:absolute;inset:-40px -50px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9) 40%,rgba(255,255,255,0));pointer-events:none}
-.lab{isolation:isolate}
-.lab .name{display:block;font-weight:700;font-size:clamp(3.2rem,7vw,5.6rem);line-height:.95;letter-spacing:-.02em;transition:font-size .6s var(--ease)}
-.lab .who{display:block;margin-top:8px;font-weight:400;font-size:1.125rem;color:var(--n700)}
-.lab .read{margin-top:18px;font-size:clamp(1.0625rem,1.5vw,1.25rem);line-height:1.45;color:var(--n700);max-width:24em;transition:opacity .4s}
-.small .lab{left:38px;top:-24px}
-.small .lab .name{font-size:1.5rem;font-weight:600}
-.small .lab .who{margin-top:2px;font-size:.9375rem}
-.small .lab .read{display:none}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.fly{position:fixed;z-index:6;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none}
+/* under each glass block: the app and its emotion, tap to change */
+.tags{position:fixed;inset:0;z-index:4;pointer-events:none}
+.tag{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:auto;border:0;background:none;cursor:pointer;padding:6px 8px;border-radius:12px;max-width:var(--w,200px);animation:rise .45s .25s var(--ease) both;transition:left .6s var(--ease),top .6s var(--ease)}
+.tag b{font-weight:700;font-size:clamp(1rem,1.6vw,1.375rem);line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag span{font-size:clamp(.875rem,1.2vw,1.0625rem);color:var(--n700)}
+.tag i{font-style:normal;font-weight:600;font-size:.8125rem;color:var(--p700);opacity:0;transition:opacity .2s}
+.tag:hover i,.tag:focus-visible i,.tag.editing i{opacity:1}
+.tag.editing b{color:var(--p700)}
+.tag.ghost{pointer-events:none;opacity:.7;animation:none}
+@media (hover:none){.tag i{opacity:.8}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
 
 /* phones */
 @media (max-width:699px){
   .cloud{padding:20px 22px 22px;border-radius:28px}
-  .lab{max-width:calc(100vw - var(--x,0px) - 76px);left:56px}
-  .lab .name{font-size:clamp(2rem,10vw,2.6rem)}
-  .lab .read{font-size:1rem;margin-top:12px}
-  .small .lab{left:-45px;top:22px;width:90px;text-align:center}
-  .small .lab .name{font-size:1rem}
-  .small .lab .who{display:none}
   .word{font-size:1.375rem}
+  .tag{padding:4px 2px}
+  .tag b{font-size:.875rem}
+  .tag span{font-size:.75rem}
+  .tag i{display:none}
+  .said{font-size:.9375rem;margin-bottom:12px}
+  .said b{font-size:1.0625rem}
+  body.choosing .bar{transform:translate(-50%,170%)}
 }
 
 /* card */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:1rem;border-radius:999px;padding:12px 22px;min-height:48px;border:0;cursor:pointer;background:var(--p900);color:var(--white);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn.light{background:rgba(255,255,255,.7);color:var(--p900);border:1px solid rgba(255,255,255,.95)}
-.bar{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:7;width:max-content;max-width:calc(100vw - 32px);border-radius:24px;padding:10px;display:flex;align-items:center;gap:10px;transform:translate(-50%,170%);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.btn.light{background:rgba(255,255,255,.75);color:var(--p900);border:1px solid rgba(255,255,255,.95)}
+.bar{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:7;width:max-content;max-width:calc(100vw - 32px);border-radius:24px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:14px;overflow:visible;transform:translate(-50%,170%);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
 .bar.show{transform:translate(-50%,0)}
-.bar{padding:12px 12px 12px 16px;gap:14px;overflow:visible}
 .thumb{position:relative;flex:none;width:64px;height:80px;margin-top:-34px;border-radius:10px;border:0;padding:0;background:var(--p100);cursor:pointer;box-shadow:0 10px 26px rgba(31,64,128,.22);transform:rotate(-6deg);transition:transform .3s var(--ease),box-shadow .3s}
 .thumb canvas{width:100%;height:100%;display:block;border-radius:10px}
-.thumb:hover,.thumb:focus-visible{transform:rotate(0) scale(1.08) translateY(-4px);box-shadow:0 16px 34px rgba(31,64,128,.28)}
-.bar.show .thumb{animation:peek .9s .5s var(--ease) both}
-@keyframes peek{0%{transform:rotate(-6deg)}40%{transform:rotate(3deg) translateY(-10px) scale(1.06)}100%{transform:rotate(-6deg)}}
-.bar .t{display:flex;flex-direction:column;gap:2px;padding-right:4px}
+.thumb:hover,.thumb:focus-visible{transform:rotate(0) scale(1.08) translateY(-4px)}
 .bar .t b{font-weight:700;font-size:1rem}
-@media (max-width:420px){.bar .t b{display:none}.bar{gap:10px}}
+@media (max-width:420px){.bar .t{display:none}.bar{gap:10px}}
 .modal{position:fixed;inset:0;z-index:10;background:rgba(31,64,128,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
 .modal.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s}
 .mbox{display:flex;flex-direction:column;align-items:center;gap:16px;max-height:100%}
-.mbox canvas{height:min(62vh,600px);width:auto;max-width:100%;border-radius:18px;box-shadow:0 30px 80px rgba(31,64,128,.3);transform:scale(.92) rotate(-2deg);transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.mbox canvas{height:min(58vh,600px);width:auto;max-width:100%;border-radius:18px;box-shadow:0 30px 80px rgba(31,64,128,.3);transform:scale(.92) rotate(-2deg);transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
 .modal.open .mbox canvas{transform:none}
-.see-emo{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;font-size:.9375rem}
-.see-emo i{display:flex;gap:3px}.see-emo i b{width:6px;height:6px;border-radius:50%}
-.ebox{position:relative;width:min(1040px,100%);max-height:100%;overflow:auto;border-radius:32px;padding:32px clamp(20px,4vw,44px) 36px;background:rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(31,64,128,.25);transform:translateY(16px) scale(.98);transition:transform .4s var(--ease)}
+.mbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.segs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.seg[hidden]{display:none}
+.btn:disabled{opacity:.6;cursor:progress;transform:none}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.7)}
+.seg button{border:0;border-radius:999px;padding:8px 18px;min-height:40px;font-weight:600;font-size:.9375rem;background:none;color:var(--p900);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.seg button i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(31,64,128,.25)}
+.seg button[aria-checked="true"]{background:var(--p900);color:var(--white)}
+.ebox{position:relative;width:min(1040px,100%);max-height:100%;overflow:auto;border-radius:32px;padding:32px clamp(20px,4vw,44px) 36px;background:rgba(255,255,255,.92);box-shadow:0 30px 80px rgba(31,64,128,.25);transform:translateY(16px) scale(.98);transition:transform .4s var(--ease)}
 .modal.open .ebox{transform:none}
 .ebox h2{font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.05;letter-spacing:-.02em}
 .ebox .esub{margin-top:8px;font-size:1.0625rem;color:var(--n700)}
 .ex{position:sticky;top:0;float:right;z-index:2;margin:-10px -12px 0 12px;box-shadow:0 4px 14px rgba(31,64,128,.12);width:44px;height:44px;border-radius:50%;border:0;background:var(--p100);color:var(--p900);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .egrid{clear:both;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px;margin-top:28px}
 .emo{text-align:center}
-.emo .hw{position:relative;width:116px;height:116px;margin:-4px auto 6px}
-.emo .head{width:100%;height:100%;overflow:visible}
+.emo canvas{display:block;width:140px;height:84px;margin:0 auto 8px}
 .emo b{display:block;font-size:1.25rem;font-weight:700;color:var(--p900)}
 .emo span{display:block;margin-top:4px;font-size:.9375rem;line-height:1.35;color:var(--n700)}
 @media (max-width:860px){.egrid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){.egrid{grid-template-columns:repeat(2,1fr);gap:22px 14px}.emo .hw{width:96px;height:96px}.ebox{border-radius:26px;padding-top:26px}}
-.mbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media (max-width:560px){.egrid{grid-template-columns:repeat(2,1fr);gap:22px 14px}.emo canvas{width:120px;height:72px}.ebox{border-radius:26px;padding-top:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
-<script src="seeds.js?v=3"></script>
-<script src="shapes.js?v=5"></script>
-<script src="card.js?v=10"></script>
+<script src="threads.js?v=4"></script>
 </head>
 <body>
-<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="night" aria-hidden="true"></div>
-<canvas id="farC" class="mc far-c" aria-hidden="true"></canvas>
-<canvas id="nearC" class="mc" aria-hidden="true"></canvas>
-<div class="garden" id="garden" role="group" aria-label="Your meadow"></div>
-<canvas id="frontC" class="mc front-c" aria-hidden="true"></canvas>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="tags" id="tags" role="group" aria-label="Your apps and their emotions"></div>
 
 <header class="hud">
   <a href="https://theemotionbrief.substack.com">The Emotion Brief</a>
@@ -261,14 +178,14 @@ body.on .cloud{opacity:1;transform:none}
 <section class="intro" id="intro">
   <h1>Your emotions <span>in 2026</span></h1>
   <p class="sub">Your best apps of the year, and how they made you feel.</p>
-  <button class="moon" id="start" type="button"><span class="orb" aria-hidden="true"><span class="bob"><i class="glow"></i><svg class="dm" viewBox="-80 -80 160 160" aria-hidden="true"></svg></span></span><span class="mt">Bring the sunrise</span></button>
+  <button class="pull" id="start" type="button">Start your year</button>
 </section>
 
 <section class="cloud glass" id="cloud" aria-label="Your apps">
+  <p class="said" id="said" hidden></p>
   <form id="ask" autocomplete="off">
     <label class="lbl" for="app" id="askL">Which app shaped your 2026?</label>
     <div class="row" id="row"><input id="app" maxlength="24" placeholder="Type an app" enterkeyhint="go"><button class="enter" id="enter" type="submit" disabled>Enter <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v8H6M10 9l-4 4 4 4"/></svg></button></div>
-  <button class="change see-emo" id="seeEmo" type="button" aria-haspopup="dialog"><i aria-hidden="true"><b style="background:#FF9E7D"></b><b style="background:#65A0FE"></b><b style="background:#72B172"></b></i>See the 10 emotions</button>
   </form>
   <div class="feel" id="feel" hidden>
     <div class="appline"><b id="appName"></b><button class="change" id="change" type="button">Change</button></div>
@@ -278,10 +195,11 @@ body.on .cloud{opacity:1;transform:none}
   <form class="edit" id="edit" hidden autocomplete="off">
     <label class="lbl" for="eapp">Change this one</label>
     <div class="row"><input id="eapp" maxlength="24" enterkeyhint="done"><button class="enter" type="submit">Save</button></div>
-    <p class="tip" id="etip">Rename the app, or pick another feeling.</p>
+    <p class="tip">Rename the app, or pick another feeling.</p>
     <div class="eacts"><button class="change" id="remove" type="button">Remove it</button><button class="change" id="cancel" type="button">Cancel</button></div>
   </form>
-  <p class="full" id="full" hidden>Your meadow is full. Tap any emotion to change it.</p>
+  <p class="full" id="full" hidden>Your year is full. Tap any app below to change it.</p>
+  <button class="change see-emo" id="seeEmo" type="button" aria-haspopup="dialog"><i aria-hidden="true"><b style="background:#FF9E7D"></b><b style="background:#65A0FE"></b><b style="background:#72B172"></b></i>See the 10 emotions</button>
 </section>
 
 <div class="words" id="words" role="group" aria-labelledby="feelL"></div>
@@ -299,7 +217,7 @@ body.on .cloud{opacity:1;transform:none}
   <div class="ebox">
     <button class="ex" id="eclose" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2 id="emoT">The 10 emotions</h2>
-    <p class="esub">For each app, you pick the one that fits best.</p>
+    <p class="esub">Each one bends your year in its own way. For each app, pick the one that fits best.</p>
     <ul class="egrid" id="egrid"></ul>
   </div>
 </div>
@@ -307,10 +225,20 @@ body.on .cloud{opacity:1;transform:none}
 <div class="modal" id="modal" inert role="dialog" aria-modal="true" aria-label="Your card">
   <div class="mbox">
     <canvas id="card" width="1080" height="1350" role="img" aria-label="Your 2026 emotions card"></canvas>
+    <div class="segs">
+      <div class="seg" role="radiogroup" aria-label="Card colours">
+        <button type="button" role="radio" aria-checked="true" data-theme="sky"><i style="background:linear-gradient(#8DB4F0,#EEF4FE)"></i>Sky</button>
+        <button type="button" role="radio" aria-checked="false" data-theme="night"><i style="background:linear-gradient(#19336C,#3667BA)"></i>Night</button>
+      </div>
+      <div class="seg" id="kinds" role="radiogroup" aria-label="Card type" hidden>
+        <button type="button" role="radio" aria-checked="true" data-kind="image">Image</button>
+        <button type="button" role="radio" aria-checked="false" data-kind="moving">Moving</button>
+      </div>
+    </div>
     <div class="mbtns">
       <button class="btn" id="mdl" type="button">Download my card</button>
       <button class="btn light" id="msh" type="button" hidden>Share</button>
-      <button class="btn light" id="mclose" type="button">Back to the meadow</button>
+      <button class="btn light" id="mclose" type="button">Back to my year</button>
     </div>
   </div>
 </div>
@@ -329,8 +257,7 @@ const READ = {
   Relaxation:  p=>`This year, ${p} helped you slow down. It gave you moments of calm where you felt at ease.`,
 };
 const ONE = {Confidence:'You feel sure of yourself', Inspiration:'You feel a spark to create or try something new', Amusement:'You feel light and playful', Relief:'You feel like a weight has been lifted off you', Vitality:'You feel deeply energised and alive', Hope:'You feel like good things are coming', Empathy:'You feel completely understood', Joy:'You feel a simple, easy happiness', Pride:'You feel proud of your efforts', Relaxation:'You feel completely calm and at ease'};
-const COL = {Confidence:A.p900, Inspiration:A.s500, Amusement:A.s700, Relief:A.p500, Vitality:A.t500, Hope:A.p500, Empathy:A.p700, Joy:A.s500, Pride:A.t700, Relaxation:A.p300};
-const CORE = {Relaxation:A.t500};   // Relaxation's word seed stays green so it shows on the sky
+const COL = Threads.COL;
 const NAMES = Object.keys(ONE);
 const MAX = 4, READY = 3;
 const $ = id => document.getElementById(id);
@@ -338,112 +265,114 @@ const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
 const wide = () => innerWidth >= 700;
-const planted = [];        // {emotion, app, el}
-let state = 'intro', app = '', hot = null, modalOpen = false, emoOpen = false;
+const planted = [];        // {emotion, app, g (block grows in), s (shape grows in), tag}
+let state = 'intro', app = '', hot = null, modalOpen = false, emoOpen = false, theme = 'sky';
 
-/* ---------- the Awa meadow, as on getawa.app ---------- */
-(() => {
-  const GOODC = [A.t500, A.t700], NIGHTC = [A.white, A.p300, A.p500, A.white];
-  const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
-  const lerp = (a, b, t) => { const x = rgb(a), y = rgb(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',')})`; };
-  let k = 1;                                                     // 1 = the Awa night meadow on the hero, 0 = the white day meadow
-  const make = (seed, step, lo, hi, maxDots) => { let r = seed; const R = () => (r = (r * 9301 + 49297) % 233280) / 233280; const out = [];
-    for (let x = 0; x < 3000; x += step * (0.7 + R() * 0.6)){ const n = 1 + Math.floor(R() * maxDots), dots = [];
-      for (let j = 0; j < n; j++){ const d = GOODC[Math.floor(R() * 2)], nc = NIGHTC[Math.floor(R() * 4)]; dots.push({d, nc, c: nc}); }
-      out.push({x, lf: lo + R() * (hi - lo), dots, ph: R() * 6.28, sp: .6 + R() * .6, bend: 0, bv: 0}); }
-    return out; };
-  const L = {
-    far:   {c: $('farC'),   list: make(31, 16, .24, .56, 3), r: 4.5, dpr: .5, still: true},
-    near:  {c: $('nearC'),  list: make(13, 22, .08, .38, 3), r: 6,   dpr: 1, every: 1},
-    front: {c: $('frontC'), list: make(7,  30, .14, .5, 2),  r: 6.5, dpr: 1, every: 1},
-  };
-  let ptr = null, floaters = [], lastSpawn = 0, lastFrame = 0, n = 0, drawnStill = false;
-  function fit(){ for (const l of Object.values(L)){ const d = Math.min(devicePixelRatio || 1, l.dpr), w = l.c.clientWidth, h = l.c.clientHeight;
-    l.c.width = Math.round(w * d); l.c.height = Math.round(h * d); l.ctx = l.c.getContext('2d'); l.ctx.setTransform(d, 0, 0, d, 0, 0); l.w = w; l.h = h; } }
-  addEventListener('resize', () => { fit(); drawnStill = false; }); fit();
-  addEventListener('pointermove', e => { const now = performance.now(), q = ptr, live = q && now - q.at < 80; ptr = {x: e.clientX, y: e.clientY, vx: live ? e.clientX - q.x : 0, at: now}; });
-  function frame(now){
-    requestAnimationFrame(frame);
-    if (now - lastFrame < 32) return;
-    lastFrame = now; n++;
-    const day = document.body.classList.contains('on') || document.body.classList.contains('dawn'), was = k;
-    if (day && k > 0){ k = reduce ? 0 : Math.max(0, k - .035); drawnStill = false; }
-    const stem = k === 1 ? 'rgba(178,212,255,.42)' : k === 0 ? A.t300 : `rgba(${[178, 212, 255].map((v, i) => Math.round(v + (rgb(A.t300)[i] - v) * (1 - k))).join(',')},${.42 + .58 * (1 - k)})`;
-    if (k !== was || n === 1) for (const l of Object.values(L)) for (const s of l.list) for (const d of s.dots) d.c = k === 0 ? d.d : k === 1 ? d.nc : lerp(d.nc, d.d, 1 - k);
-    const t = now / 1000, amp = reduce ? 0 : .045, fresh = ptr && now - ptr.at < 60;
-    for (const [name, l] of Object.entries(L)){
-      if (l.still){ if (drawnStill) continue; } else if (n % l.every) continue;
-      const ctx = l.ctx, W = l.w, H = l.h, off = name === 'far' ? 16 : 0, top = innerHeight - H;
-      ctx.clearRect(0, 0, W, H); ctx.filter = l.still ? 'blur(1.5px)' : 'none';
-      for (const s of l.list){
-        const sx = s.x + off; if (sx > W + 60) break;
-        if (fresh && name !== 'far' && Math.abs(sx - ptr.x) < 14 && ptr.y - top > H - s.lf * H) s.bv += ptr.vx * .0022;
-        s.bv += -s.bend * .08; s.bv *= .86; s.bend += s.bv;
-        const Ln = s.lf * H, a = Math.sin(t * s.sp + s.ph) * amp + s.bend;
-        const tx = sx + Math.sin(a) * Ln, ty = H - off - Math.cos(a) * Ln;
-        ctx.strokeStyle = stem; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(sx, H - off + 2); ctx.quadraticCurveTo(sx, H - off - Ln * .5, tx, ty); ctx.stroke();
-        const dx = Math.sin(a), dy = -Math.cos(a), gap = l.r * 2 + 3;
-        s.dots.forEach((d, j) => { ctx.fillStyle = d.c; ctx.beginPath(); ctx.arc(tx + dx * (l.r + j * gap), ty + dy * (l.r + j * gap), l.r, 0, 6.283); ctx.fill(); });
-        s.top = {x: tx + dx * (l.r + (s.dots.length - 1) * gap), y: ty + dy * (l.r + (s.dots.length - 1) * gap), c: s.dots[s.dots.length - 1].c, sx};
-      }
-    }
-    drawnStill = true;
-    if (!reduce && now - lastSpawn > 1400){ lastSpawn = now; const vis = L.near.list.filter(s => s.top && s.top.sx > 0 && s.top.sx < L.near.w);
-      const s = vis[Math.floor(Math.random() * vis.length)]; if (s) floaters.push({x: s.top.x, y: s.top.y, c: s.top.c, age: 0, ph: Math.random() * 6}); }
-    const ctx = L.near.ctx;
-    floaters.forEach(f => { f.age += 2; f.y -= 1.1; f.x += Math.sin(f.age / 24 + f.ph) * .9;
-      ctx.globalAlpha = Math.max(0, Math.min(1, (240 - f.age) / 70)); ctx.fillStyle = f.c; ctx.strokeStyle = f.c; ctx.lineWidth = .8;
-      ctx.beginPath(); ctx.arc(f.x, f.y, 5, 0, 6.283); ctx.fill();
-      for (let q = -1; q <= 1; q++){ ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x + q * 4, f.y - 7); ctx.stroke(); }
-      ctx.globalAlpha = 1; });
-    floaters = floaters.filter(f => f.age < 240);
+/* ---------- the stage: the year's lines, bending through each app ---------- */
+// where the flow sits and where each app's block stands
+function layout(){
+  const W = innerWidth, H = innerHeight;
+  if (wide()){
+    const band = Math.min(170, H * .19), bw = Math.max(36, Math.min(56, W * .035));
+    return {cy: H * .58, band, bw, bh: band + 60, start: 0, end: W + 20, gap: Math.min(W * .19, 300), x0: W * .2, n: 30, lw: 1.3, fade: W * .12, r: 14};
   }
+  const band = Math.min(96, W * .25), bw = 16;
+  const choosing = state === 'feel' || state === 'edit';
+  return {cy: H * (choosing ? .8 : .66), band, bw, bh: band + 34, start: 0, end: W + 20, gap: W * .23, x0: W * .13, n: 22, lw: 1, fade: W * .1, r: 8};
+}
+const slotX = (L, i) => L.x0 + i * L.gap;
+const stage = $('stage'), sctx = stage.getContext('2d');
+let SW, SH;
+function fitStage(){ const d = Math.min(devicePixelRatio || 1, 2); SW = innerWidth; SH = innerHeight; stage.width = SW * d; stage.height = SH * d; sctx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener('resize', fitStage); fitStage();
+// 1 = the night hero, 0 = the sky; the flow also rises from low on the hero to its place
+let k = 1, ptr = null, sp = null, cyNow = null;
+if (!touch) addEventListener('pointermove', e => { ptr = {x: e.clientX, y: e.clientY}; });
+document.addEventListener('pointerleave', () => { ptr = null; });
+const lerpC = (a, b, t) => a.split(',').map((v, i) => Math.round(+v + (+b.split(',')[i] - v) * t)).join(',');
+const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(',');
+function frame(now){
   requestAnimationFrame(frame);
-})();
+  const t = reduce ? 3.3 : now / 1000, L = layout();
+  const day = document.body.classList.contains('dawn') || document.body.classList.contains('on');
+  if (day && k > 0) k = reduce ? 0 : Math.max(0, k - .025);
+  const N = Threads.THEME.night, S = Threads.THEME.sky, q = 1 - k;
+  const o = {t, line: lerpC(N.line, S.line, q), a: N.a + (S.a - N.a) * q, glass: `rgb(${lerpC(hex(N.glass), hex(S.glass), q)})`, glow: lerpC(N.glow, S.glow, q), amb: 3,
+    grow: planted.map(p => p.g), shape: planted.map(p => p.s)};
+  planted.forEach(p => { p.g += ((reduce ? 1 : 1.0001) - p.g) * (reduce ? 1 : .07); if (p.g > .6) p.s += (1 - p.s) * (reduce ? 1 : .045); if (p.g > .999) p.g = 1; if (p.s > .999) p.s = 1; });
+  const target = L.cy + (SH * .86 - L.cy) * k + tug * .4; cyNow = cyNow === null || reduce ? target : cyNow + (target - cyNow) * .08; const cy = cyNow;
+  // the pointer is eased, so the lines follow it softly
+  if (ptr){ sp = sp ? {x: sp.x + (ptr.x - sp.x) * .12, y: sp.y + (ptr.y - sp.y) * .12} : {...ptr}; } else sp = null;
+  o.ptr = sp && !modalOpen ? {x: sp.x, y: sp.y - cy} : null;
+  sctx.clearRect(0, 0, SW, SH);
+  sctx.save(); sctx.translate(0, cy);
+  const xs = planted.map((_, i) => slotX(L, i));
+  Threads.flow(sctx, {...L, xs}, planted.map(p => p.emotion), o);
+  // while choosing, a dashed outline shows where the new app will stand
+  if ((state === 'feel') && planted.length < MAX){ const x = slotX(L, planted.length), h = L.bh;
+    sctx.setLineDash([4, 6]); sctx.lineWidth = 1.5; sctx.strokeStyle = `rgba(${S.line},.7)`; sctx.beginPath(); sctx.roundRect(x - L.bw / 2, -h / 2, L.bw, h, L.r); sctx.stroke(); sctx.setLineDash([]); }
+  sctx.restore();
+  if (k > 0) thread(now, cy, L.band, o.line);
+}
+requestAnimationFrame(frame);
 
-/* ---------- sky warms with each emotion ---------- */
-const mix = (h1, h2, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h1.substr(i, 2), 16) * (1 - t) + parseInt(h2.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
-function sky(){ const t = planted.length / MAX; document.body.style.setProperty('--skyTop', mix(A.white, A.p100, .6 + t * .4)); document.body.style.setProperty('--skyBottom', mix(A.white, A.s100, t * .8)); }
+// the labels under the blocks
+function placeTags(){
+  const L = layout(), top = L.cy + L.bh / 2 + 12, w = Math.max(70, L.gap - 10);
+  planted.forEach((p, i) => { p.tag.style.left = slotX(L, i) + 'px'; p.tag.style.top = top + 'px'; p.tag.style.setProperty('--w', w + 'px'); });
+  const g = $('tags').querySelector('.ghost');
+  if (g){ g.style.left = slotX(L, planted.length) + 'px'; g.style.top = top + 'px'; g.style.setProperty('--w', w + 'px'); }
+}
+function makeTag(p){
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tag';
+  b.innerHTML = `<b>${esc(p.app)}</b><span>${p.emotion}</span><i>Change</i>`;
+  b.setAttribute('aria-label', `${p.emotion} for ${p.app}. Change`);
+  b.onclick = () => editPlant(p);
+  return b;
+}
+function ghost(on){
+  $('tags').querySelector('.ghost')?.remove();
+  document.body.classList.toggle('choosing', state === 'feel' || state === 'edit');
+  placeTags();
+  if (!on) return;
+  const g = document.createElement('div'); g.className = 'tag ghost'; g.innerHTML = `<b>${esc(app)}</b><span>&nbsp;</span>`; $('tags').appendChild(g); placeTags();
+}
+
 function progress(){
-  const n = planted.length;                                     // always out of 4; the steps after 3 are optional, so they look lighter
+  const n = planted.length;
   $('progT').textContent = `${n} of ${MAX}`;
   $('bars').innerHTML = Array.from({length: MAX}, (_, i) => `<i class="${i < n ? 'on' : i >= READY ? 'opt' : ''}"></i>`).join('');
 }
-sky(); progress();
+progress();
 
-/* ---------- the cloud ---------- */
-// the moon is made of dots, like the seed heads: a lit crescent with the rest in shadow; at sunrise every dot fills in coral and rays of dots open out
-(() => {
-  const out = [], R = 38;
-  // concentric rings keep the moon round
-  for (let ring = 0; ring <= 5; ring++){ const rr = ring * 7, n = ring ? Math.round(rr * 6.283 / 7.4) : 1;
-    for (let i = 0; i < n; i++){ const a = i / n * 6.283 + ring * .3, px = Math.cos(a) * rr, y = Math.sin(a) * rr;
-      const lit = Math.hypot(px - 15, y + 7) > 31, d = ring * 55;
-      const c0 = lit ? (rr < 24 ? '#FFFFFF' : '#EDF5FF') : '#B2D4FF', o0 = lit ? 1 : .22, c1 = ring < 2 ? '#FFB596' : ring < 4 ? '#FFC4A8' : '#FFE4D6';
-      out.push(`<circle cx="${px.toFixed(1)}" cy="${y.toFixed(1)}" r="2.9" style="--c0:${c0};--o0:${o0};--c1:${c1};--o1:1;--d:${d}ms"/>`); } }
-  for (let k = 0; k < 12; k++){ const a = k / 12 * 6.283 - 1.571 + (k % 2 ? .13 : 0), n = k % 2 ? 2 : 3;
-    for (let j = 0; j < n; j++){ const dist = 48 + j * 9; out.push(`<circle class="ray" cx="${(Math.cos(a) * dist).toFixed(1)}" cy="${(Math.sin(a) * dist).toFixed(1)}" r="${(2.6 - j * .5).toFixed(1)}" style="--c0:#FF9E7D;--o0:0;--c1:${j ? '#FFE4D6' : '#FFC4A8'};--o1:${(.7 - j * .25).toFixed(2)};--d:${380 + j * 90 + k * 15}ms"/>`); } }
-  document.querySelector('.moon .dm').innerHTML = out.join('');
-})();
-// click or tap the moon, or drag it up: it rises, turns into the sun, and the meadow wakes up into day
-let risen = false;
+/* ---------- the thread: press the button, or pull it down, and the year rises into place ---------- */
+let risen = false, pulled = null, tug = 0;
 function sunrise(){
-  if (risen) return; risen = true; state = 'ask';
-  const intro = $('intro'), orb = intro.querySelector('.orb'), r = orb.getBoundingClientRect();
-  intro.style.setProperty('--rise', `${Math.round(Math.min(-60, Math.max(130, innerHeight * .14) - r.top))}px`);
-  $('start').classList.remove('drag'); orb.style.transform = '';
-  intro.classList.add('rising');
-  // the sky lightens while the sun climbs; the question arrives once the sun is up
-  setTimeout(() => document.body.classList.add('dawn'), reduce ? 0 : 450);
-  setTimeout(() => { document.body.classList.add('on'); intro.classList.add('gone'); $('app').focus({preventScroll: true}); }, reduce ? 0 : 1500);
+  if (risen) return; risen = true; state = 'ask'; pulled = performance.now();
+  $('intro').classList.add('rising');
+  setTimeout(() => document.body.classList.add('dawn'), reduce ? 0 : 550);
+  setTimeout(() => { document.body.classList.add('on'); $('intro').classList.add('gone'); $('app').focus({preventScroll: true}); }, reduce ? 0 : 1500);
 }
 $('start').onclick = sunrise;
-{ let y0 = null; const b = $('start'), orb = b.querySelector('.orb');
+{ let y0 = null; const b = $('start');
   b.addEventListener('pointerdown', e => { if (risen) return; y0 = e.clientY; b.setPointerCapture(e.pointerId); });
-  b.addEventListener('pointermove', e => { if (y0 === null) return; const dy = Math.min(0, e.clientY - y0); if (dy < -6){ b.classList.add('drag'); orb.style.transform = `translateY(${dy}px)`; } if (dy < -70){ y0 = null; sunrise(); } });
-  const end = () => { if (y0 === null) return; y0 = null; if (!risen){ b.classList.remove('drag'); orb.style.transform = ''; } };
+  b.addEventListener('pointermove', e => { if (y0 === null) return; tug = Math.max(0, Math.min(60, e.clientY - y0)); if (tug > 45){ y0 = null; tug = 0; sunrise(); } });
+  const end = () => { y0 = null; tug = 0; };
   b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); }
+// drawn on the stage, under the button: it sways, a bead of light runs down it, and it shortens as the lines rise
+function thread(now, cy, band, line){
+  const p = pulled ? Math.min(1, (now - pulled) / 700) : 0; if (p >= 1) return;
+  const r = $('start').getBoundingClientRect(), x0 = r.left + r.width / 2, y1 = cy - band / 2, top = r.bottom + (y1 - r.bottom) * p;
+  if (y1 - top < 4) return;
+  const t = reduce ? 0 : now / 1000, sway = (Math.sin(t * 1.3) * 16 + Math.sin(t * 2.7) * 5) * (1 - tug / 60);
+  sctx.save(); sctx.globalAlpha = 1 - p; sctx.strokeStyle = `rgba(${line},.95)`; sctx.lineWidth = 2; sctx.lineCap = 'round';
+  sctx.beginPath(); sctx.moveTo(x0, top); sctx.bezierCurveTo(x0 + sway, top + (y1 - top) * .35, x0 - sway * .6, top + (y1 - top) * .7, x0, y1); sctx.stroke();
+  if (!reduce){ const bt = (t * .35) % 1, by = top + (y1 - top) * bt, bx = x0 + Math.sin(bt * Math.PI) * sway * .3, g = sctx.createRadialGradient(bx, by, 0, bx, by, 14);
+    g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); sctx.fillStyle = g; sctx.fillRect(bx - 14, by - 14, 28, 28); }
+  sctx.restore();
+}
+
+/* ---------- the question ---------- */
 $('app').addEventListener('input', () => { $('enter').disabled = !$('app').value.trim(); });
 $('ask').onsubmit = e => {
   e.preventDefault();
@@ -458,36 +387,34 @@ function toFeel(){
   state = 'feel';
   $('appName').textContent = app;
   $('tip').textContent = touch ? 'Tap a word to read it, tap again to choose' : 'Hover a word to read it, click to choose';
-  $('ask').hidden = true; $('feel').hidden = false;
-  shrinkAll(); layoutPlants();
-  showWords();
+  $('ask').hidden = true; $('said').hidden = true; $('feel').hidden = false;
+  ghost(true); showWords();
 }
 function toAsk(keep){
-  state = 'ask'; hideMean(); hot = null;
+  state = 'ask'; hideMean(); hot = null; ghost(false);
   $('feel').hidden = true; $('full').hidden = true; $('edit').hidden = true; $('ask').hidden = false;
   if (!keep){ $('app').value = ''; $('enter').disabled = true; }
   $('askL').textContent = planted.length >= READY ? 'Add one more app, if you like' : planted.length ? 'Which other app shaped your 2026?' : 'Which app shaped your 2026?';
   $('app').placeholder = planted.length ? 'Next app' : 'Type an app';
-  if (keep) clearWords(false);
+  if (keep) clearWords();
   if (planted.length >= MAX){ $('ask').hidden = true; $('full').hidden = false; return; }
   $('app').focus({preventScroll: true});
 }
+function say(p){ $('said').innerHTML = `<b>${p.emotion} for ${esc(p.app)}</b>${READ[p.emotion](esc(p.app))}`; $('said').hidden = false; }
 
 /* ---------- the words ---------- */
-// loose, hand-placed spots (fractions of the free area), shuffled each time
 const SPOTS_W = [[.06,.14],[.44,.02],[.78,.2],[.16,.4],[.66,.46],[.0,.74],[.38,.68],[.88,.0],[.58,.92],[.22,.97]];
 const SPOTS_N = [[.02,.0],[.54,.06],[.12,.21],[.58,.28],[.0,.43],[.5,.5],[.1,.65],[.56,.72],[.04,.88],[.52,.95]];
 function area(){
-  const c = $('cloud').getBoundingClientRect(), H = innerHeight, W = innerWidth;
-  return wide() ? {l: c.right + 60, t: 110, w: W - c.right - 60 - 200, h: H * .6 - 110}
-                : {l: 20, t: c.bottom + 28, w: W - 40 - 120, h: Math.max(H * .68 - c.bottom - 28, Math.min(260, H - 150 - c.bottom))};
+  const c = $('cloud').getBoundingClientRect(), H = innerHeight, W = innerWidth, L = layout(), floor = L.cy - L.bh / 2 - 40;
+  return wide() ? {l: c.right + 60, t: 110, w: W - c.right - 60 - 200, h: Math.max(160, floor - 150)}
+                : {l: 20, t: c.bottom + 24, w: W - 40 - 120, h: Math.max(140, floor - c.bottom - 60)};
 }
-let order = [];
 function showWords(current){
   const box = $('words');
   box.className = 'words';
-  order = [...NAMES].sort(() => Math.random() - .5);
-  box.innerHTML = order.map((e, i) => `<button class="word" type="button" data-e="${e}" aria-describedby="live" ${e === current ? 'data-now="1" ' : ''}style="--c:${CORE[e] || COL[e]};--dur:${6 + (i % 4)}s;--del:${-i * .7}s;transition-delay:${i * 22}ms"><i class="seed" aria-hidden="true"></i><span>${e}</span></button>`).join('');
+  const order = [...NAMES].sort(() => Math.random() - .5);
+  box.innerHTML = order.map((e, i) => `<button class="word" type="button" data-e="${e}" aria-describedby="live" ${e === current ? 'data-now="1" ' : ''}style="--c:${COL[e]};--dur:${6 + (i % 4)}s;--del:${-i * .7}s;transition-delay:${i * 22}ms"><i class="dot" aria-hidden="true"></i><span>${e}</span></button>`).join('');
   box.querySelectorAll('[data-now]').forEach(w => w.classList.add('now'));
   placeWords();
   requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('show')));
@@ -497,10 +424,7 @@ function placeWords(){
   const a = area(), S = wide() ? SPOTS_W : SPOTS_N;
   $('words').querySelectorAll('.word').forEach((w, i) => { w.style.left = (a.l + S[i][0] * a.w) + 'px'; w.style.top = (a.t + S[i][1] * a.h) + 'px'; });
 }
-function clearWords(picked){
-  const box = $('words'); box.classList.add('leave');
-  setTimeout(() => { box.innerHTML = ''; box.className = 'words'; }, 460);
-}
+function clearWords(){ const box = $('words'); box.classList.add('leave'); setTimeout(() => { box.innerHTML = ''; box.className = 'words'; }, 460); }
 function heat(w){
   if (hot === w) return;
   if (hot) hot.classList.remove('hot');
@@ -517,199 +441,150 @@ const words = $('words');
 words.addEventListener('pointerover', e => { if (touch) return; const w = e.target.closest('.word'); if (w) heat(w); });
 words.addEventListener('pointerout', e => { if (touch) return; const w = e.target.closest('.word'); if (w && !w.contains(e.relatedTarget)) heat(null); });
 words.addEventListener('focusin', e => { const w = e.target.closest('.word'); if (w) heat(w); });
-let downHot = null;   // what was open before this tap, since a tap also focuses the word
+let downHot = null;
 words.addEventListener('pointerdown', () => { downHot = hot; });
 words.addEventListener('click', e => {
   const w = e.target.closest('.word'); if (!w || (state !== 'feel' && state !== 'edit')) return;
-  if (touch && downHot !== w && e.detail){ downHot = w; return heat(w); }      // first tap reads, second tap chooses
-  if (state === 'edit'){                                   // swap the feeling of an emotion already planted
+  if (touch && downHot !== w && e.detail){ downHot = w; return heat(w); }
+  if (state === 'edit'){
     const v = $('eapp').value.trim(); if (v) editing.app = v;
-    editing.emotion = w.dataset.e; editing = rebuild(editing);
+    if (editing.emotion !== w.dataset.e){ editing.emotion = w.dataset.e; editing.s = 0; }
     $('live').textContent = `${editing.emotion} for ${editing.app}.`;
     return endEdit(editing);
   }
   pick(w);
 });
 
-/* ---------- planting ---------- */
+/* ---------- adding an app to the year ---------- */
 function pick(w){
   state = 'planting'; const e = w.dataset.e;
   w.classList.add('picked'); hideMean(); hot = null;
-  const r = w.querySelector('.seed').getBoundingClientRect();
-  clearWords(true);
-  const p = plant(e, app);
-  const to = spot(planted.length - 1, true);
-  // a seed drifts from the word down to where the emotion grows
+  const r = w.querySelector('.dot').getBoundingClientRect(), L = layout(), to = {x: slotX(L, planted.length), y: L.cy};
+  clearWords();
+  // a dot drifts from the word down into the new block
   if (!reduce){
-    const f = document.createElement('i'); f.className = 'fly'; f.style.background = CORE[e] || COL[e]; document.body.appendChild(f);
+    const f = document.createElement('i'); f.className = 'fly'; f.style.background = COL[e]; document.body.appendChild(f);
     const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, mx = (x0 + to.x) / 2, my = Math.min(y0, to.y) - 80;
     f.animate([{transform: `translate(${x0}px,${y0}px)`}, {transform: `translate(${mx}px,${my}px)`, offset: .45}, {transform: `translate(${to.x}px,${to.y}px) scale(1.6)`, opacity: .2}], {duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'}).onfinish = () => f.remove();
   }
-  setTimeout(() => { $('garden').appendChild(p.el); layoutPlants(); }, reduce ? 0 : 300);
+  setTimeout(() => { ghost(false); const p = add(e, app); say(p); }, reduce ? 0 : 380);
   $('live').textContent = `${e} for ${app}. ` + READ[e](app);
-  setTimeout(() => {
-    sky(); progress();
-    if (planted.length >= READY){ drawMini(); $('bar').classList.add('show'); }
-    toAsk(false);
-  }, reduce ? 0 : 650);
+  setTimeout(() => { progress(); if (planted.length >= READY){ drawMini(); $('bar').classList.add('show'); } toAsk(false); }, reduce ? 0 : 700);
 }
-// each emotion has its own dot shape (shapes.js); the dots pop in one after another
-let headN = 0;
-function head(e){
-  const id = 'hl' + (headN++);
-  const dots = Shapes.dots(e, 46).map((d, i) => `<circle${d.k ? ` class="k-${d.k}"` : ''} style="--i:${i}" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.r.toFixed(1)}" fill="${d.c}" opacity="${d.o.toFixed(2)}"/>`).join('');
-  // a soft white glow behind the head, so it stands out from the stems
-  return `<div class="hw h-${e}"><svg class="head" aria-hidden="true" viewBox="-60 -60 120 120"><defs><radialGradient id="${id}"><stop offset=".45" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle class="halo" r="62" fill="url(#${id})"/><g>${dots}</g></svg></div>`;
+function add(emotion, appName){
+  const p = {emotion, app: appName, g: 0, s: 0};
+  p.tag = makeTag(p); planted.push(p); $('tags').appendChild(p.tag); placeTags(); return p;
 }
-function plant(emotion, appName){
-  const el = document.createElement('div'); el.className = 'plant';
-  const side = planted.length % 2 ? 1 : -1;
-  el.innerHTML = `<svg class="stem" aria-hidden="true" width="120" height="1400" viewBox="0 0 120 1400"><path class="s" pathLength="1" d="M60 14 Q${60 - side * 14} 500 ${60 + side * 10} 1400" stroke="${A.p900}" stroke-width="2" fill="none" stroke-linecap="round"/><path class="leaf" d="M${60 - side * 4} 380 q${-side * 26} -24 ${-side * 50} -11 q${side * 24} 18 ${side * 50} 11z" fill="${A.t500}"/></svg>
-    ${head(emotion)}
-    <div class="lab" role="button" tabindex="0" aria-label="Change ${emotion} for ${esc(appName)}"><b class="name">${emotion}</b><span class="who">${esc(appName)}</span><p class="read">${READ[emotion](esc(appName))}</p><span class="edit">Change</span></div>`;
-  const p = {emotion, app: appName, el, big: true};
-  planted.forEach(q => q.big = false);
-  planted.push(p); hookEdit(p); return p;
-}
-// rebuild one planted emotion in place, keeping its spot and size
-function rebuild(p){
-  const i = planted.indexOf(p), bigs = planted.map(x => x.big), old = p.el;
-  planted.splice(i, 1);
-  const q = plant(p.emotion, p.app); planted.pop(); planted.splice(i, 0, q);
-  planted.forEach((x, j) => x.big = bigs[j]);
-  old.replaceWith(q.el); layoutPlants(); return q;
-}
-function hookEdit(p){
-  const go = () => editPlant(planted.find(x => x.el === p.el));
-  p.el.querySelector('.lab').onclick = go; p.el.querySelector('.hw').onclick = go;
-  p.el.querySelector('.lab').onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } };
-}
-let editing = null, wasBig = null;
+let editing = null;
 function editPlant(p){
   if (!p || state === 'planting') return;
-  if (editing) editing.el.classList.remove('editing');
-  else wasBig = planted.find(x => x.big) || null;
-  editing = p; state = 'edit'; p.el.classList.add('editing');
-  hideMean(); shrinkAll(); layoutPlants();
-  ['ask', 'feel', 'full'].forEach(id => $(id).hidden = true); $('edit').hidden = false;
+  planted.forEach(x => x.tag.classList.remove('editing'));
+  editing = p; state = 'edit'; p.tag.classList.add('editing');
+  hideMean(); ghost(false);
+  ['ask', 'feel', 'full', 'said'].forEach(id => $(id).hidden = true); $('edit').hidden = false;
   $('eapp').value = p.app;
   showWords(p.emotion);
   setTimeout(() => $('eapp').focus({preventScroll: true}), 50);
 }
-// changed: the edited one grows big and shows its new reading; cancelled: the meadow goes back as it was
 function endEdit(changed){
-  if (editing) editing.el.classList.remove('editing');
-  const big = changed && planted.includes(changed) ? changed : planted.includes(wasBig) ? wasBig : planted[planted.length - 1];
-  shrinkAll(); if (big) big.big = true; layoutPlants();
-  editing = null; wasBig = null; $('edit').hidden = true; clearWords(); hideMean(); hot = null;
-  if (planted.length >= READY) drawMini();
-  if (planted.length < READY) $('bar').classList.remove('show');
-  sky(); progress(); toAsk(false);
+  if (editing){ editing.tag.classList.remove('editing'); editing.tag.querySelector('b').textContent = editing.app; editing.tag.querySelector('span').textContent = editing.emotion; editing.tag.setAttribute('aria-label', `${editing.emotion} for ${editing.app}. Change`); }
+  editing = null; $('edit').hidden = true; clearWords(); hideMean(); hot = null;
+  if (changed) say(changed);
+  if (planted.length >= READY) drawMini(); else $('bar').classList.remove('show');
+  progress(); toAsk(false);
 }
-$('edit').onsubmit = e => {
-  e.preventDefault(); const v = $('eapp').value.trim();
-  if (v && editing && v !== editing.app){ editing.app = v; editing = rebuild(editing); return endEdit(editing); }
-  endEdit();
-};
+$('edit').onsubmit = e => { e.preventDefault(); const v = $('eapp').value.trim(); if (v && editing && v !== editing.app){ editing.app = v; return endEdit(editing); } endEdit(); };
 $('cancel').onclick = () => endEdit();
-$('remove').onclick = () => {
-  if (!editing) return;
-  const p = editing; editing = null;
-  planted.splice(planted.indexOf(p), 1); p.el.remove();
-  endEdit();
-};
-function shrinkAll(){ planted.forEach(q => q.big = false); }
-// where each one stands: the newest one big, centre right; the others small, along the meadow
-function spot(i, big){
-  const W = innerWidth, H = innerHeight;
-  if (wide()){
-    if (big) return {x: Math.max($('cloud').getBoundingClientRect().right + 120, W * .5), y: H * .34};
-    const xs = [.34, .6, .72, .84, .93], ys = [.66, .71, .63, .7, .65];
-    return {x: Math.min(W * xs[i], W - 170), y: H * ys[i]};
-  }
-  if (big) return {x: W * .13, y: Math.max($('cloud').getBoundingClientRect().bottom + 90, H * .42)};
-  const xs = [.32, .52, .72, .89, .89];
-  return {x: W * xs[i], y: H * (i % 2 ? .71 : .67)};
-}
-function layoutPlants(){
-  planted.forEach((p, i) => {
-    const s = spot(i, p.big);
-    p.el.classList.toggle('small', !p.big);
-    p.el.style.left = s.x + 'px'; p.el.style.top = s.y + 'px'; p.el.style.setProperty('--x', s.x + 'px');
-  });
-}
-addEventListener('resize', () => { layoutPlants(); if (state === 'feel' || state === 'edit') placeWords(); hideMean(); });
-// the planted emotions sway in the breeze and bend when the cursor brushes their stem, like the rest of the meadow
-if (!reduce){
-  let pp = null;
-  addEventListener('pointermove', e => { const now = performance.now(), q = pp, live = q && now - q.at < 80; pp = {x: e.clientX, y: e.clientY, vx: live ? e.clientX - q.x : 0, at: now}; });
-  // x of a quadratic curve at height y (the curve only goes down, so halving finds it)
-  const qx = (x0, x1, x2, y0, y1, y2, y) => { let lo = 0, hi = 1, t = .5;
-    for (let k = 0; k < 18; k++){ t = (lo + hi) / 2; const yt = (1 - t) * (1 - t) * y0 + 2 * t * (1 - t) * y1 + t * t * y2; if (yt < y) lo = t; else hi = t; }
-    return (1 - t) * (1 - t) * x0 + 2 * t * (1 - t) * x1 + t * t * x2; };
-  const swayLoop = now => {
-    requestAnimationFrame(swayLoop);
-    const t = now / 1000, fresh = pp && now - pp.at < 60;
-    planted.forEach((p, i) => {
-      if (p.ph === undefined){ p.ph = i * 1.7; p.bend = 0; p.bv = 0; p.hr = 0; p.hv = 0; }
-      const x = parseFloat(p.el.style.left) || 0, y = parseFloat(p.el.style.top) || 0, g = Math.max(60, innerHeight - y);
-      if (fresh && Math.abs(pp.x - x) < 26 && pp.y > y - 50 && pp.y < innerHeight) p.bv += pp.vx * .0008;
-      p.bv += -p.bend * .025; p.bv *= .94; p.bend = Math.max(-.09, Math.min(.09, p.bend + p.bv));
-      const a = Math.sin(t * .9 + p.ph) * .02 + Math.sin(t * 2.3 + p.ph * 1.3) * .006 + p.bend, dx = Math.sin(a) * g, dy = (1 - Math.cos(a)) * g * .6;
-      // the stem bends as a curve from the ground: the top moves most, the base stays put
-      if (!p.path){ p.path = p.el.querySelector('.stem .s'); p.leaf = p.el.querySelector('.stem .leaf'); p.d0 = p.path.getAttribute('d').match(/-?[\d.]+/g).map(Number); }
-      const [, , cx, cy, ex, ey] = p.d0, nx = 60 + dx, ncx = cx + dx * .3, ncy = g * .5;
-      p.path.setAttribute('d', `M${nx.toFixed(1)} ${(14 + dy).toFixed(1)} Q${ncx.toFixed(1)} ${ncy.toFixed(0)} ${ex} ${g.toFixed(0)} L${ex} ${ey}`);
-      // the leaf stays on the stem: move it by how far the curve moved at the leaf's height
-      p.leaf.style.translate = `${(qx(nx, ncx, ex, 14, ncy, g, 380) - qx(60, cx, ex, 14, cy, ey, 380)).toFixed(1)}px 0`;
-      p.el.style.setProperty('--dx', dx.toFixed(1) + 'px'); p.el.style.setProperty('--dy', dy.toFixed(1) + 'px');
-      // the head is heavier than the stem: it follows the bend a moment late, overshoots a little, and keeps a soft nod of its own
-      p.hv += (a * 1.4 - p.hr) * .05; p.hv *= .9; p.hr += p.hv;
-      const nod = Math.sin(t * 1.7 + p.ph * 2.1) * .018 + Math.sin(t * 3.9 + p.ph) * .006;
-      p.el.style.setProperty('--rot', ((p.hr + nod) * 57.3).toFixed(2) + 'deg');
-    });
-  };
-  requestAnimationFrame(swayLoop);
-}
+$('remove').onclick = () => { if (!editing) return; const p = editing; planted.splice(planted.indexOf(p), 1); p.tag.remove(); editing = null; placeTags(); endEdit(); };
+addEventListener('resize', () => { placeTags(); if (state === 'feel' || state === 'edit') placeWords(); hideMean(); });
 
 /* ---------- the card ---------- */
 const items = () => planted.map(p => [p.emotion, p.app]);
-// the mini canvas is full size, so the finished card is kept ready as a file; iPhone needs it ready the moment the button is tapped
 let cardBlob = null;
-async function drawMini(){ cardBlob = null; await Card.draw($('mini'), items()); cardBlob = await new Promise(r => $('mini').toBlob(r, 'image/png')); }
-async function openCard(){ modalOpen = true; $('modal').inert = false; $('modal').classList.add('open'); await Card.draw($('card'), items()); $('mdl').focus(); }
-function closeCard(){ modalOpen = false; $('modal').classList.remove('open'); $('modal').inert = true; }
+async function drawMini(){ cardBlob = null; await Threads.card($('mini'), items(), theme); cardBlob = await new Promise(r => $('mini').toBlob(r, 'image/png')); }
+async function openCard(){ modalOpen = true; $('modal').inert = false; $('modal').classList.add('open'); await Threads.card($('card'), items(), theme); $('mdl').focus(); if (kind === 'moving') moving(); }
+function closeCard(){ modalOpen = false; cancelAnimationFrame(anim); anim = 0; $('modal').classList.remove('open'); $('modal').inert = true; }
 $('thumb').onclick = openCard;
 $('mclose').onclick = closeCard;
 $('modal').onclick = e => { if (e.target === $('modal')) closeCard(); };
+// sky or night: the card, the thumbnail and the saved file all follow the choice
+document.querySelectorAll('.seg [data-theme]').forEach(b => b.onclick = async () => {
+  theme = b.dataset.theme;
+  document.querySelectorAll('.seg [data-theme]').forEach(x => x.setAttribute('aria-checked', x === b ? 'true' : 'false'));
+  if (kind === 'moving') moving(); else await Threads.card($('card'), items(), theme);
+  drawMini();
+});
 
 /* ---------- the 10 emotions, to explore before choosing ---------- */
 function openEmo(){
-  if (!$('egrid').children.length) $('egrid').innerHTML = NAMES.map(e => `<li class="emo">${head(e)}<b>${e}</b><span>${ONE[e]}</span></li>`).join('');
+  if (!$('egrid').children.length){
+    $('egrid').innerHTML = NAMES.map(e => `<li class="emo"><canvas width="280" height="168" data-e="${e}" aria-hidden="true"></canvas><b>${e}</b><span>${ONE[e]}</span></li>`).join('');
+    $('egrid').querySelectorAll('canvas').forEach(c => { const x = c.getContext('2d'); Threads.glyph(x, c.dataset.e, 20, 84, 240, 64, 3.3, COL[c.dataset.e]); });
+  }
   emoOpen = true; $('emo').inert = false; $('emo').classList.add('open'); $('eclose').focus();
 }
-function closeEmo(){ emoOpen = false; $('emo').classList.remove('open'); $('emo').inert = true; if (state === 'ask') $('seeEmo').focus({preventScroll: true}); }
+function closeEmo(){ emoOpen = false; $('emo').classList.remove('open'); $('emo').inert = true; $('seeEmo').focus({preventScroll: true}); }
 $('seeEmo').onclick = openEmo; $('eclose').onclick = closeEmo;
 $('emo').onclick = e => { if (e.target === $('emo')) closeEmo(); };
-const FILE = 'my-year-in-emotions-2026.png';
-async function blob(){ if (cardBlob) return cardBlob; const c = $('card'); await Card.draw(c, items()); return new Promise(r => c.toBlob(r, 'image/png')); }
-// iPhone and iPad: Safari puts downloads in Files, but the share sheet has "Save Image", which goes to Photos
+
+const FILE = 'my-year-in-emotions-2026';
+async function blob(){ if (cardBlob) return cardBlob; const c = $('card'); await Threads.card(c, items(), theme); return new Promise(r => c.toBlob(r, 'image/png')); }
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const CAN_FILES = !!(navigator.canShare && navigator.canShare({files: [new File([''], FILE, {type: 'image/png'})]}));
-async function save(){
-  if (!(IOS && CAN_FILES)) return download();
-  try { await navigator.share({files: [new File([await blob()], FILE, {type: 'image/png'})]}); }
-  catch (e) { if (e.name !== 'AbortError') download(); }
+const CAN_FILES = !!(navigator.canShare && navigator.canShare({files: [new File([''], FILE + '.png', {type: 'image/png'})]}));
+
+/* ---------- the moving card: a short video of the card, recorded in the browser ---------- */
+// MP4 first (Instagram, LinkedIn, WhatsApp, iPhone Photos), WebM only where the browser cannot make MP4
+const VTYPE = (window.MediaRecorder && HTMLCanvasElement.prototype.captureStream) ? ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) : null;
+const VMIME = VTYPE ? VTYPE.split(';')[0] : '', VEXT = VMIME === 'video/mp4' ? '.mp4' : '.webm', SECONDS = 6;
+let kind = 'image', anim = 0, vid = {key: '', blob: null}, recId = 0;
+if (VTYPE) $('kinds').hidden = false;
+document.querySelectorAll('.seg [data-kind]').forEach(b => b.onclick = async () => {
+  kind = b.dataset.kind;
+  document.querySelectorAll('.seg [data-kind]').forEach(x => x.setAttribute('aria-checked', x === b ? 'true' : 'false'));
+  if (kind === 'moving') moving(); else { cancelAnimationFrame(anim); anim = 0; recId++; await Threads.card($('card'), items(), theme); }
+  labels();
+});
+// plays the card in the preview, and records it in the background so the save button is ready in a few seconds
+function moving(){
+  cancelAnimationFrame(anim);
+  const ctx = $('card').getContext('2d'), t0 = performance.now();
+  const step = now => { Threads.drawCard(ctx, items(), theme, 3.3 + (now - t0) / 1000); anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+  const key = theme + '|' + JSON.stringify(items());
+  if (vid.key === key && vid.blob) return labels();
+  vid = {key, blob: null}; const id = ++recId; labels();
+  const rec = new MediaRecorder($('card').captureStream(30), {mimeType: VTYPE, videoBitsPerSecond: 8e6}), parts = [];
+  rec.ondataavailable = e => e.data.size && parts.push(e.data);
+  rec.onstop = () => { rec.stream.getTracks().forEach(t => t.stop()); if (id !== recId) return; vid.blob = new Blob(parts, {type: VMIME}); labels(); };
+  rec.start(); setTimeout(() => rec.state !== 'inactive' && rec.stop(), SECONDS * 1000);
+  const tick = () => { if (id !== recId || vid.blob) return; labels(); setTimeout(tick, 1000); }; tick();
 }
-async function download(){ const url = URL.createObjectURL(await blob()); const l = Object.assign(document.createElement('a'), {href: url, download: FILE}); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); }
-async function share(){ const f = new File([await blob()], FILE, {type: 'image/png'}); try { await navigator.share({files: [f], title: 'My year in emotions', text: 'My 2026 in emotions. Find yours: https://talanizdesign.github.io/year-in-emotions/'}); } catch (e) {} }
-$('dl').onclick = $('mdl').onclick = save;
-if (IOS && CAN_FILES){ $('dl').textContent = 'Save image'; $('mdl').textContent = 'Save to Photos'; }
-if (CAN_FILES){ $('sh').hidden = $('msh').hidden = false; $('sh').onclick = $('msh').onclick = share; }
+function labels(){
+  const m = $('mdl');
+  if (kind === 'moving' && !vid.blob){ m.disabled = true; m.textContent = 'Making your video…'; $('msh').disabled = true; return; }
+  m.disabled = $('msh').disabled = false;
+  if (kind === 'moving') m.textContent = IOS && CAN_FILES ? 'Save video to Photos' : 'Download my video';
+  else m.textContent = IOS && CAN_FILES ? 'Save to Photos' : 'Download my card';
+}
+async function file(k){ return k === 'moving' && vid.blob ? new File([vid.blob], FILE + VEXT, {type: VMIME}) : new File([await blob()], FILE + '.png', {type: 'image/png'}); }
+
+async function save(k){
+  const f = await file(k);
+  if (!(IOS && navigator.canShare && navigator.canShare({files: [f]}))) return download(f);
+  try { await navigator.share({files: [f]}); }
+  catch (e) { if (e.name !== 'AbortError') download(f); }
+}
+function download(f){ const url = URL.createObjectURL(f); const l = Object.assign(document.createElement('a'), {href: url, download: f.name}); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); }
+async function share(k){ const f = await file(k); if (!(navigator.canShare && navigator.canShare({files: [f]}))) return download(f); try { await navigator.share({files: [f], title: 'My year in emotions', text: 'My 2026 in emotions. Find yours: https://talanizdesign.github.io/year-in-emotions/'}); } catch (e) {} }
+// the bar under the page always saves the image; the card preview saves what is chosen there
+$('dl').onclick = () => save('image'); $('mdl').onclick = () => save(kind);
+if (IOS && CAN_FILES) $('dl').textContent = 'Save image';
+labels();
+if (CAN_FILES){ $('sh').hidden = $('msh').hidden = false; $('sh').onclick = () => share('image'); $('msh').onclick = () => share(kind); }
 
 /* test hook: #test=Spotify:Joy,Duolingo:Pride,...  (and #feel=App to stop on the words) */
 (() => { const h = new URLSearchParams(location.hash.slice(1));
-  if (h.get('test')){ $('start').click(); h.get('test').split(',').forEach(pair => { const [a, e] = pair.split(':'); app = a; const p = plant(e, a); $('garden').appendChild(p.el); }); layoutPlants(); sky(); progress(); if (planted.length >= READY){ drawMini(); $('bar').classList.add('show'); } toAsk(false); }
+  if (h.get('test')){ $('start').click(); h.get('test').split(',').forEach(pair => { const [a, e] = pair.split(':'); const p = add(e, a); p.g = p.s = 1; }); progress(); if (planted.length >= READY){ drawMini(); $('bar').classList.add('show'); } toAsk(false); }
   if (h.get('feel')){ if (state === 'intro') $('start').click(); $('app').value = h.get('feel'); app = h.get('feel'); toFeel(); }
 })();
 </script>
