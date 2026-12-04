@@ -59,7 +59,8 @@ const Gif = (() => {
   const u16 = (out, v) => out.push(v & 255, (v >> 8) & 255);
   const pause = () => new Promise(r => setTimeout(r, 0));
 
-  async function makeGif(draw, {w, h, frames, delay, samples = [0], onProgress}){
+  async function makeGif(draw, {w, h, frames, delay, samples = [0], dither = 6, onProgress}){
+    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v / 15 - .5) * dither), clamp = v => v < 0 ? 0 : v > 255 ? 255 : v | 0;
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const ctx = cv.getContext('2d', {willReadFrequently: true});
     const grab = i => { draw(ctx, i); return ctx.getImageData(0, 0, w, h).data; };
@@ -72,7 +73,11 @@ const Gif = (() => {
     let prev = null;
     for (let f = 0; f < frames; f++){
       const d = grab(f), idx = new Uint8Array(w * h);
-      for (let p = 0, q = 0; p < idx.length; p++, q += 4) idx[p] = map(d[q], d[q + 1], d[q + 2]);
+      // a fixed 4 x 4 dither pattern hides the stripes a 256-colour palette makes in soft gradients;
+      // it is the same in every frame, so still areas stay still and the file stays small
+      for (let y = 0, p = 0, q = 0; y < h; y++) for (let x = 0; x < w; x++, p++, q += 4){
+        const o = dither ? BAYER[(y & 3) * 4 + (x & 3)] : 0;
+        idx[p] = map(clamp(d[q] + o), clamp(d[q + 1] + o), clamp(d[q + 2] + o)); }
       // only the part that changed since the last frame goes in; the rest stays see-through
       let x0 = 0, y0 = 0, x1 = w - 1, y1 = h - 1;
       if (prev){

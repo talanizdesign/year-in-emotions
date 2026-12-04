@@ -163,8 +163,8 @@ body.on .cloud{opacity:1;transform:none}
 @media (max-width:560px){.egrid{grid-template-columns:repeat(2,1fr);gap:22px 14px}.emo canvas{width:120px;height:72px}.ebox{border-radius:26px;padding-top:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
-<script src="threads.js?v=5"></script>
-<script src="gif.js?v=1"></script>
+<script src="threads.js?v=6"></script>
+<script src="gif.js?v=2"></script>
 </head>
 <body>
 <div class="night" aria-hidden="true"></div>
@@ -534,8 +534,8 @@ const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform 
 const CAN_FILES = !!(navigator.canShare && navigator.canShare({files: [new File([''], FILE + '.png', {type: 'image/png'})]}));
 
 /* ---------- the moving card: a looping GIF of the card, made in the browser ---------- */
-// 540 x 675 at about 14 frames a second; the last second fades into the first, so the loop has no jump
-const GW = 540, GH = 675, GFRAMES = 70, GDELAY = 7, GSPAN = GFRAMES * GDELAY / 100, GFADE = 1.2;
+// full size (1080 x 1350) at about 14 frames a second, lightly dithered so the sky has no stripes; the last second fades into the first, so the loop has no jump
+const GW = 1080, GH = 1350, GFRAMES = 70, GDELAY = 7, GSPAN = GFRAMES * GDELAY / 100, GFADE = 1.2;
 let kind = 'image', anim = 0, gif = {key: '', blob: null, p: 0}, gifId = 0;
 $('kinds').hidden = false;
 document.querySelectorAll('.seg [data-kind]').forEach(b => b.onclick = async () => {

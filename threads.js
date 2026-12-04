@@ -98,7 +98,7 @@ const Threads = (() => {
   const CW = 1080, CH = 1350, M = 72;
   async function card(canvas, items, theme = 'sky', t = 3.3){
     canvas.width = CW; canvas.height = CH;
-    await Promise.all(['700 104px B', '600 36px B', '400 27px B', '700 30px B', '400 24px B'].map(f => document.fonts.load(f)));
+    await Promise.all(['700 92px B', '600 36px B', '400 27px B', '700 30px B', '400 24px B'].map(f => document.fonts.load(f)));
     drawCard(canvas.getContext('2d'), items, theme, t);
   }
   // draws one frame of the card; the moving card calls this every frame with a new t (fonts must be loaded)
@@ -108,7 +108,8 @@ const Threads = (() => {
     const g = ctx.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, T.top); g.addColorStop(.62, T.mid); g.addColorStop(1, T.bot);
     ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = T.ink; ctx.font = '700 104px B';
-    ctx.fillText('My 2026', M, 176); ctx.fillText('in emotions', M, 280);
+    // the title says it is about apps, so the card makes sense to someone who has never seen the game
+    ctx.font = '700 92px B'; ['How my apps', 'made me feel', 'in 2026'].forEach((l, i) => ctx.fillText(l, M, 160 + i * 92));
     // the flow, with one column per app, centred on the card
     const colW = (CW - M * 2) / Math.max(1, n), xs = items.map((_, k) => M + (k + .5) * colW);
     ctx.save(); ctx.translate(0, 610);
