@@ -18,7 +18,7 @@ const Threads = (() => {
     Pride: (s, u, t, b) => { const k = Math.min(1, u / .75); if (u >= .75) return 0; const bump = Math.pow(Math.sin(Math.PI * k), 1.3), lift = .5 - s;
       return -lift * b * 1.6 * bump * (1 + .05 * Math.sin(t * .9 - s * 1.5)) + Math.sin(t * 1.2 + s * 2 + k * 3) * b * .025 * bump; },
     // a tight knot that loosens, like a long exhale
-    Relief: (s, u, t, b) => { const knot = Math.exp(-Math.pow((u - .1) / .07, 2)) * (1 + .15 * Math.sin(t * 1.4)), wave = .26 * Math.sin(t * 1.4 - u * 6.5) * sm((u - .1) / .3),
+    Relief: (s, u, t, b) => { const knot = Math.exp(-Math.pow((u - .1) / .07, 2)) * (1 + .15 * Math.sin(t * 1.4)) * sm(u / .07), wave = .26 * Math.sin(t * 1.4 - u * 6.5) * sm((u - .1) / .3),
       open = sm((u - .12) / .6); return s * b * (-.85 * knot + open * (1 + wave)) + Math.sin(u * Math.PI * 2 - t * 1.1) * b * .07 * open; },
     // a round bubble that floats and wobbles, like a soap bubble
     Joy: (s, u, t, b) => { const w = .7 + .05 * Math.sin(t * 1.1), k = u / w; if (k >= 1) return 0; const bub = Math.sin(Math.PI * k), a = 1 + .07 * Math.sin(t * 1.9) + .04 * Math.sin(t * 3.1 + 1), rip = Math.sin(k * Math.PI * 5 - t * 2.2 + s * 4) * b * .035;
